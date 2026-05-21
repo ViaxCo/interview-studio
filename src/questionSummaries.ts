@@ -244,6 +244,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-ai-review-gates",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you set review gates for AI changes before they go to production in fintech?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-ai-support-agent-regulated-fintech",
     "track": "TPM",
     "category": "AI & Customer Operations",
@@ -354,6 +365,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-change-freeze-criteria",
+    "track": "TPM",
+    "category": "Product Strategy",
+    "level": "Foundational",
+    "question": "When should a fintech team trigger a change freeze near critical billing or settlement periods?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-chargebacks-disputes",
     "track": "TPM",
     "category": "Payments & Remittance",
@@ -414,6 +436,17 @@ export const questionSummaries: Question[] = [
     "category": "Credit & Lending",
     "level": "Advanced",
     "question": "How would you design a credit line increase or decrease workflow?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-data-drift-monitoring",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you set up beginner-friendly data drift monitoring for fintech AI features?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -612,6 +645,28 @@ export const questionSummaries: Question[] = [
     "category": "Operations",
     "level": "Intermediate",
     "question": "How would you handle a production incident affecting customers?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-incident-postmortem-culture",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "How do you run a postmortem that teaches the team instead of assigning blame?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-incident-root-cause-framework",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "How do you run a fast root-cause framework when one fintech incident spans product, engineering, and support?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -948,6 +1003,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-reconciliation-variance",
+    "track": "TPM",
+    "category": "Transactions & Accounting",
+    "level": "Foundational",
+    "question": "What reconciliation checks should a TPM require before and after fintech payouts go live?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-regulatory-reporting-dashboard",
     "track": "TPM",
     "category": "Security & Compliance",
@@ -1025,6 +1091,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-rollback-readiness",
+    "track": "TPM",
+    "category": "Product Operations",
+    "level": "Foundational",
+    "question": "What does rollback readiness look like for a fintech feature rollout?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-sanctions-screening-false-positives",
     "track": "TPM",
     "category": "Compliance & Risk",
@@ -1080,6 +1157,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-slo-for-money-movements",
+    "track": "TPM",
+    "category": "Monitoring & Ops",
+    "level": "Foundational",
+    "question": "How do you define SLIs/SLOs for money movement features versus non-financial features?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-stakeholder-alignment",
     "track": "TPM",
     "category": "Stakeholder Management",
@@ -1124,6 +1212,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-support-routing-matrix",
+    "track": "TPM",
+    "category": "Support Operations",
+    "level": "Foundational",
+    "question": "How do you design a support routing matrix for fintech AI and payment incidents?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-suspicious-recipient-network-analysis",
     "track": "TPM",
     "category": "Fraud & Risk",
@@ -1162,6 +1261,17 @@ export const questionSummaries: Question[] = [
     "category": "Technical Strategy",
     "level": "Intermediate",
     "question": "How would you explain a technical tradeoff to non-technical stakeholders?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-third-party-risk-onboarding",
+    "track": "TPM",
+    "category": "Vendor Governance",
+    "level": "Foundational",
+    "question": "How do you onboard a fintech partner API risk in a way a founder and operations team can trust?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -1217,6 +1327,17 @@ export const questionSummaries: Question[] = [
     "category": "Pricing & Packaging",
     "level": "Intermediate",
     "question": "How would you design pricing and packaging for an API or usage-based product?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-user-appeal-path",
+    "track": "TPM",
+    "category": "Customer Operations",
+    "level": "Foundational",
+    "question": "How should a fintech TPM design an appeal path for users blocked by automated decisions?",
     "answer": "",
     "reasoning": "",
     "tests": "",
