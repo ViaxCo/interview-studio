@@ -123,13 +123,24 @@ const trackOrder = new Map([
   ["TPM", 0],
   ["Frontend", 1]
 ]);
+const levelOrder = new Map([
+  ["Foundational", 0],
+  ["Intermediate", 1],
+  ["Advanced", 2]
+]);
 const files = readdirSync(contentDir).filter((file) => file.endsWith(".md")).sort();
 const questions = files
   .map(buildQuestion)
   .sort((left, right) => {
     const leftTrack = trackOrder.get(left.track) ?? trackOrder.size;
     const rightTrack = trackOrder.get(right.track) ?? trackOrder.size;
-    return leftTrack - rightTrack || left.id.localeCompare(right.id);
+    if (leftTrack !== rightTrack) return leftTrack - rightTrack;
+
+    const leftLevel = levelOrder.get(left.level) ?? levelOrder.size;
+    const rightLevel = levelOrder.get(right.level) ?? levelOrder.size;
+    if (leftLevel !== rightLevel) return leftLevel - rightLevel;
+
+    return left.id.localeCompare(right.id);
   });
 const content = `import type { Question } from "./questionTypes";
 
