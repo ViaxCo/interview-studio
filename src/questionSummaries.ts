@@ -24,6 +24,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-ai-access-controls",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you ensure proper access and action controls for AI-assisted decisions in fintech?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-ai-agent-payment-action-approval",
     "track": "TPM",
     "category": "AI Product",
@@ -189,6 +200,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-ai-incident-communication",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you communicate AI model incidents to non-technical teams and users in fintech?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-ai-incident-response-model-failure",
     "track": "TPM",
     "category": "AI Governance",
@@ -293,6 +315,17 @@ export const questionSummaries: Question[] = [
     "category": "Compliance & Risk",
     "level": "Intermediate",
     "question": "How would you define requirements for AML transaction monitoring?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-api-contract-lifecycle",
+    "track": "TPM",
+    "category": "API & Partner Integration",
+    "level": "Foundational",
+    "question": "How should a TPM define the lifecycle of a partner API contract in a fintech product?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -475,6 +508,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-data-quality-gates",
+    "track": "TPM",
+    "category": "Governance",
+    "level": "Foundational",
+    "question": "What data quality gates should a fintech TPM add before using data in production decisions?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-data-retention-deletion-fintech",
     "track": "TPM",
     "category": "Security & Compliance",
@@ -640,6 +684,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-incident-commander-role",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "What is the Incident Commander role in fintech incident handling, and how should it operate?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-incident-management",
     "track": "TPM",
     "category": "Operations",
@@ -706,6 +761,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-learning-loop-for-foundations",
+    "track": "TPM",
+    "category": "Team Execution",
+    "level": "Foundational",
+    "question": "How do you build a learning loop so foundational TPM lessons become stronger over time?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-ledger-balances-holds",
     "track": "TPM",
     "category": "Fintech Infrastructure",
@@ -722,6 +788,17 @@ export const questionSummaries: Question[] = [
     "category": "AI Product",
     "level": "Intermediate",
     "question": "How would you manage cost and latency tradeoffs for an LLM-powered feature?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-merchant-risk-onboarding-checklist",
+    "track": "TPM",
+    "category": "Product Strategy",
+    "level": "Foundational",
+    "question": "What should be in a merchant risk onboarding checklist for fintech marketplace products?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -1080,6 +1157,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-risk-tiering-playbook",
+    "track": "TPM",
+    "category": "Risk & Compliance",
+    "level": "Foundational",
+    "question": "How do you build a practical risk-tiering playbook for fintech support and automation?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-roadmap-cross-functional-pressure",
     "track": "TPM",
     "category": "Roadmap & Prioritization",
@@ -1096,6 +1184,17 @@ export const questionSummaries: Question[] = [
     "category": "Product Operations",
     "level": "Foundational",
     "question": "What does rollback readiness look like for a fintech feature rollout?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-saas-audit-readiness",
+    "track": "TPM",
+    "category": "Governance",
+    "level": "Foundational",
+    "question": "What should a TPM verify before a fintech audit request around AI and payments?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -1217,6 +1316,17 @@ export const questionSummaries: Question[] = [
     "category": "Support Operations",
     "level": "Foundational",
     "question": "How do you design a support routing matrix for fintech AI and payment incidents?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-support-ticket-correlations",
+    "track": "TPM",
+    "category": "Support Operations",
+    "level": "Foundational",
+    "question": "How do you use support ticket correlations to find real fintech platform issues faster?",
     "answer": "",
     "reasoning": "",
     "tests": "",

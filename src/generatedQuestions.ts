@@ -100,6 +100,55 @@ export const generatedQuestions: Question[] = [
     "commonMistakes": "A common mistake is granting irreversible value too early. If the ACH later returns, the business may lose money.\n\nAnother mistake is treating all return codes the same. Insufficient funds, invalid account, and unauthorized debit require different product responses.\n\nA third mistake is monitoring only total returns. Unauthorized returns may matter more than overall volume because they signal permission and compliance problems."
   },
   {
+    "id": "tpm-ai-access-controls",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you ensure proper access and action controls for AI-assisted decisions in fintech?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "AI in fintech often gains power because recommendations look fast and objective. Without access control, that power becomes risky.\n\nFor beginners, think in role layers:\n\n```txt\nwho can see\nwho can change\nwho can override\nwho can approve\n```\n\nGood controls do not slow the team; they stop silent damage."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Imagine an AI agent that suggests transaction reversals.\n\nIf everyone can trigger overrides:\n- audit trails weaken,\n- unauthorized decisions happen,\n- recovery becomes hard.\n\nBetter setup:\n- read-only roles for analysts with recommendations,\n- dual-approach approval for high-risk actions,\n- immutable logs for every manual override,\n- segmented access for support vs policy teams.\n\nEach action should have minimum privileges based on risk."
+      },
+      {
+        "title": "Make it practical",
+        "body": "Build access control matrix:\n\n```txt\nrole | data access | recommendation access | override rights | audit scope\n```\n\nThen define control tests:\n- can unauthorized roles submit high-risk approvals?\n- can overrides be made without logs?\n- are emergency actions reversible?\n\nAlso include training:\n- explain why roles exist,\n- what “escalation” looks like for each role."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Treating AI as low-risk because output is just “recommendation.”\n\nGiving broad override rights for speed.\n\nWeak auditability around who approved what."
+      }
+    ],
+    "answer": "AI in fintech often gains power because recommendations look fast and objective. Without access control, that power becomes risky.",
+    "reasoning": "Build access control matrix:\n\n```txt\nrole | data access | recommendation access | override rights | audit scope\n```\n\nThen define control tests:\n- can unauthorized roles submit high-risk approvals?\n- can overrides be made without logs?\n- are emergency actions reversible?\n\nAlso include training:\n- explain why roles exist,\n- what “escalation” looks like for each role.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What roles are needed for fintech AI recommendations?",
+      "Why is dual-approval useful for high-impact actions?",
+      "What is the risk of weak access controls?",
+      "How should emergency privileges be constrained?",
+      "How do logs support accountability?"
+    ],
+    "interviewAnswer": "I enforce role-based access for AI workflows: view, recommend, override, and approve are separate permissions. High-risk actions require stricter approval and immutable audit logs, so fintech systems stay safe and explainable.",
+    "sourceLinks": [
+      {
+        "label": "ISO 27001: Access control principles",
+        "url": "https://www.iso.org/standard/27001"
+      },
+      {
+        "label": "NIST: AI safety and controls",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ],
+    "beginnerExplanation": "AI in fintech often gains power because recommendations look fast and objective. Without access control, that power becomes risky.\n\nFor beginners, think in role layers:\n\n```txt\nwho can see\nwho can change\nwho can override\nwho can approve\n```\n\nGood controls do not slow the team; they stop silent damage.",
+    "example": "Imagine an AI agent that suggests transaction reversals.\n\nIf everyone can trigger overrides:\n- audit trails weaken,\n- unauthorized decisions happen,\n- recovery becomes hard.\n\nBetter setup:\n- read-only roles for analysts with recommendations,\n- dual-approach approval for high-risk actions,\n- immutable logs for every manual override,\n- segmented access for support vs policy teams.\n\nEach action should have minimum privileges based on risk.",
+    "commonMistakes": "Treating AI as low-risk because output is just “recommendation.”\n\nGiving broad override rights for speed.\n\nWeak auditability around who approved what."
+  },
+  {
     "id": "tpm-ai-agent-payment-action-approval",
     "track": "TPM",
     "category": "AI Product",
@@ -835,6 +884,55 @@ export const generatedQuestions: Question[] = [
     "commonMistakes": "A common mistake is tiering based on model sophistication instead of user harm. A simple model can be high risk if it affects money or access.\n\nAnother mistake is using governance as a blocker only at the end. Tiering should happen during discovery.\n\nA third mistake is not revisiting risk after launch. A feature can become higher risk as usage grows."
   },
   {
+    "id": "tpm-ai-incident-communication",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you communicate AI model incidents to non-technical teams and users in fintech?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Model incidents are often technical, but your communication audience is business, support, and users.\n\nBeginners should separate:\n\n```txt\nwhat broke technically\nwhat changed for user\nwhat is happening now\nwhat to expect\n```\n\nGood communication reduces rumor and rework."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "A fraud AI temporarily over-blocks normal transfers.\n\nTechnical root might be model confidence drift, but users need to know why transfers are delayed and when recovery returns.\n\nIf you only say “AI regression,” product and support staff cannot act well.\n\nBetter communication:\n- explain observed user behavior (delays/blocks),\n- explain temporary impact (manual review),\n- provide clear workaround,\n- provide update cadence and ownership.\n\nDo not overshare internal signals; communicate enough for safe action."
+      },
+      {
+        "title": "Make it practical",
+        "body": "Use three-layer messaging:\n\n1. **Support team:** what to tell users and how to classify cases.\n2. **Customer-facing:** plain language, expected timelines, and reassurance.\n3. **Leadership:** risk impact, scope, recovery timeline.\n\nSample user message:\n\n```txt\nWe are seeing more manual reviews in fraud checks today.\nMost users can complete action with verification in 15–30 minutes.\nNo funds are being lost.\n```\n\nThis avoids both panic and confusion."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Sharing too many technical internals and losing clarity.\n\nNo clear timeline and escalation cadence.\n\nDifferent teams giving different language."
+      }
+    ],
+    "answer": "Model incidents are often technical, but your communication audience is business, support, and users.",
+    "reasoning": "Use three-layer messaging:\n\n1. **Support team:** what to tell users and how to classify cases.\n2. **Customer-facing:** plain language, expected timelines, and reassurance.\n3. **Leadership:** risk impact, scope, recovery timeline.\n\nSample user message:\n\n```txt\nWe are seeing more manual reviews in fraud checks today.\nMost users can complete action with verification in 15–30 minutes.\nNo funds are being lost.\n```\n\nThis avoids both panic and confusion.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "Why is audience-specific AI communication important?",
+      "What should support know versus what users need to know?",
+      "What is the safest minimal explanation for users?",
+      "How can cadence reduce repeat escalations?",
+      "What can go wrong without unified wording?"
+    ],
+    "interviewAnswer": "I communicate model incidents with layered language: support, customer, leadership each get purpose-fit information. The message states current user impact, workaround, timeline, and safety. That keeps business teams effective while preserving technical control.",
+    "sourceLinks": [
+      {
+        "label": "Google: Responsible AI communications",
+        "url": "https://ai.google/responsibility/responsible-ai-practices/"
+      },
+      {
+        "label": "Harvard Business Review: Explaining algorithmic decisions",
+        "url": "https://hbr.org/"
+      }
+    ],
+    "beginnerExplanation": "Model incidents are often technical, but your communication audience is business, support, and users.\n\nBeginners should separate:\n\n```txt\nwhat broke technically\nwhat changed for user\nwhat is happening now\nwhat to expect\n```\n\nGood communication reduces rumor and rework.",
+    "example": "A fraud AI temporarily over-blocks normal transfers.\n\nTechnical root might be model confidence drift, but users need to know why transfers are delayed and when recovery returns.\n\nIf you only say “AI regression,” product and support staff cannot act well.\n\nBetter communication:\n- explain observed user behavior (delays/blocks),\n- explain temporary impact (manual review),\n- provide clear workaround,\n- provide update cadence and ownership.\n\nDo not overshare internal signals; communicate enough for safe action.",
+    "commonMistakes": "Sharing too many technical internals and losing clarity.\n\nNo clear timeline and escalation cadence.\n\nDifferent teams giving different language."
+  },
+  {
     "id": "tpm-ai-incident-response-model-failure",
     "track": "TPM",
     "category": "AI Governance",
@@ -1323,6 +1421,55 @@ export const generatedQuestions: Question[] = [
     "beginnerExplanation": "AML transaction monitoring is the process of detecting activity that may indicate money laundering, fraud, sanctions evasion, or other financial crime.\n\nThe beginner mistake is thinking monitoring is just a list of rules like \"flag transactions over $10,000.\" Real monitoring looks for patterns, context, risk, customer history, geography, velocity, counterparties, and unusual behavior.\n\nA TPM does not decide legal obligations alone. Compliance owns policy. But the TPM helps turn policy into a product and system workflow that can be built, tested, operated, and audited.",
     "example": "Imagine a remittance product. A user sends five transfers just below a review threshold to different recipients in a short period.\n\nThat pattern may be normal for a business user, suspicious for a new consumer, or explainable during a family emergency. The product must route it to the right review, not automatically accuse the user.\n\nA monitoring system needs:\n\n```txt\nSignals:\nAmount, velocity, corridor, recipient count, device, funding source, user age, risk tier.\n\nRules:\nThresholds, combinations, patterns, and escalation logic.\n\nCases:\nA place for analysts to review alerts and record decisions.\n\nOutcomes:\nClear, release, request information, limit account, file report, or escalate.\n```",
     "commonMistakes": "A common mistake is creating too many alerts. If analysts drown in low-quality alerts, real risk may be missed.\n\nAnother mistake is not designing case management. Detection without review workflow is not operationally useful.\n\nA third mistake is exposing sensitive compliance logic to users. The product can explain next steps without revealing monitoring rules."
+  },
+  {
+    "id": "tpm-api-contract-lifecycle",
+    "track": "TPM",
+    "category": "API & Partner Integration",
+    "level": "Foundational",
+    "question": "How should a TPM define the lifecycle of a partner API contract in a fintech product?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "An API contract is not a static document. It is a shared promise between teams.\n\nBeginners often treat contract updates as documentation tasks; TPMs must treat them as product changes with risk.\n\nUse this sequence:\n\n```txt\ndefine contract\npublish change\nallow transition\ndeprecate safely\nremove intentionally\n```\n\nEvery contract change should have a visible consumer impact plan."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Assume payout status payload is changing from `status_code` to `status_group` and `failure_reason`.\n\nIf the update goes directly live:\n- some partners break on parsing\n- troubleshooting becomes support-heavy\n- reconciliation metrics degrade.\n\nFoundation approach:\n1. announce migration window,\n2. keep old and new fields during transition,\n3. provide sample payloads for both,\n4. define sunset date,\n5. monitor partner error spikes.\n\nThis gives business and operations a controlled migration path."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I track API contracts with a lifecycle sheet:\n\n- change owner\n- fields changing\n- compatibility type (additive vs breaking)\n- announcement date\n- migration date\n- partner readiness checks\n- rollback path\n\nFor breaking changes, require:\n- sandbox test window,\n- partner signoff,\n- and incident playbook update."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Assuming no one notices semantic field changes.\n\nSkipping backward compatibility for one release cycle.\n\nLacking deprecation communication and making support handle silent failures."
+      }
+    ],
+    "answer": "An API contract is not a static document. It is a shared promise between teams.",
+    "reasoning": "I track API contracts with a lifecycle sheet:\n\n- change owner\n- fields changing\n- compatibility type (additive vs breaking)\n- announcement date\n- migration date\n- partner readiness checks\n- rollback path\n\nFor breaking changes, require:\n- sandbox test window,\n- partner signoff,\n- and incident playbook update.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What is a breaking API change?",
+      "How do you design transition for partner stability?",
+      "What must be in an API migration plan?",
+      "Why is partner signoff important?",
+      "What should a deprecation path include?"
+    ],
+    "interviewAnswer": "I define API contract lifecycle as compatibility-aware release work: announce, migrate, monitor, and retire with controlled overlap periods. Breaking changes are treated as release risks with partner dependencies and support impact, not just schema edits.",
+    "sourceLinks": [
+      {
+        "label": "OpenAPI Initiative",
+        "url": "https://www.openapis.org/"
+      },
+      {
+        "label": "Stripe: API lifecycle guidance",
+        "url": "https://stripe.com/docs/webhooks"
+      }
+    ],
+    "beginnerExplanation": "An API contract is not a static document. It is a shared promise between teams.\n\nBeginners often treat contract updates as documentation tasks; TPMs must treat them as product changes with risk.\n\nUse this sequence:\n\n```txt\ndefine contract\npublish change\nallow transition\ndeprecate safely\nremove intentionally\n```\n\nEvery contract change should have a visible consumer impact plan.",
+    "example": "Assume payout status payload is changing from `status_code` to `status_group` and `failure_reason`.\n\nIf the update goes directly live:\n- some partners break on parsing\n- troubleshooting becomes support-heavy\n- reconciliation metrics degrade.\n\nFoundation approach:\n1. announce migration window,\n2. keep old and new fields during transition,\n3. provide sample payloads for both,\n4. define sunset date,\n5. monitor partner error spikes.\n\nThis gives business and operations a controlled migration path.",
+    "commonMistakes": "Assuming no one notices semantic field changes.\n\nSkipping backward compatibility for one release cycle.\n\nLacking deprecation communication and making support handle silent failures."
   },
   {
     "id": "tpm-api-integration",
@@ -2109,6 +2256,55 @@ export const generatedQuestions: Question[] = [
     "commonMistakes": "A common mistake is building charts before agreeing on metric definitions. If teams disagree on what \"active user\" or \"successful payout\" means, the dashboard will create arguments instead of decisions.\n\nAnother mistake is ignoring freshness. A real-time operations dashboard and a monthly finance report have different needs.\n\nA third mistake is forgetting permissions. Reports often expose sensitive user, financial, or operational data."
   },
   {
+    "id": "tpm-data-quality-gates",
+    "track": "TPM",
+    "category": "Governance",
+    "level": "Foundational",
+    "question": "What data quality gates should a fintech TPM add before using data in production decisions?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Decisions are only as good as the data feeding them. In fintech, that includes onboarding, payment, risk, and support data.\n\nBeginner framing:\n\n```txt\ncompleteness\naccuracy\ntimeliness\nconsistency\n```\n\nIf any dimension fails, product decisions can become unfair or unsafe."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Suppose a fraud model uses source country, device, and transaction velocity.\n\nIf country field suddenly becomes missing for one partner, model outcomes drift fast.\n\nData quality gates should include:\n- required fields complete,\n- invalid format rate,\n- duplicate transaction ratio,\n- delayed arrival windows,\n- and reconciliation consistency.\n\nFor production decisions, missing critical fields should fail fast and route for review."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I use a gate template at every pipeline handoff:\n\n```txt\ninput source\nrequired fields\nacceptance thresholds\nowner\naction on fail\n```\n\nExample:\n- onboarding email required > 99.5% complete,\n- recipient account number format > 99.9% valid,\n- risk events delayed > 5 minutes triggers warning.\n\nIf a gate fails:\n- pause automated downstream action,\n- alert data owner,\n- notify finance/product if customer-facing decisions change."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Assuming upstream completeness implies downstream trust.\n\nMonitoring quality only as a dashboard and not linking it to behavior lock.\n\nNo ownership per data source."
+      }
+    ],
+    "answer": "Decisions are only as good as the data feeding them. In fintech, that includes onboarding, payment, risk, and support data.",
+    "reasoning": "I use a gate template at every pipeline handoff:\n\n```txt\ninput source\nrequired fields\nacceptance thresholds\nowner\naction on fail\n```\n\nExample:\n- onboarding email required > 99.5% complete,\n- recipient account number format > 99.9% valid,\n- risk events delayed > 5 minutes triggers warning.\n\nIf a gate fails:\n- pause automated downstream action,\n- alert data owner,\n- notify finance/product if customer-facing decisions change.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "Which four quality dimensions matter most in fintech product decisions?",
+      "Why is quality gating different from one-time QA testing?",
+      "What action should happen when a required source field fails?",
+      "How should a data owner be notified?",
+      "Why is low quality data dangerous for AI-assisted decisions?"
+    ],
+    "interviewAnswer": "I apply production data-quality gates before critical fintech decisions: required fields, format validity, latency, and reconciliation consistency. Gate failures block unsafe automation and trigger manual review, not silent model or product behavior.",
+    "sourceLinks": [
+      {
+        "label": "DAMA DMBOK Data Quality",
+        "url": "https://www.dama.org/"
+      },
+      {
+        "label": "IBM: Data quality dimensions",
+        "url": "https://www.ibm.com/topics/data-quality"
+      }
+    ],
+    "beginnerExplanation": "Decisions are only as good as the data feeding them. In fintech, that includes onboarding, payment, risk, and support data.\n\nBeginner framing:\n\n```txt\ncompleteness\naccuracy\ntimeliness\nconsistency\n```\n\nIf any dimension fails, product decisions can become unfair or unsafe.",
+    "example": "Suppose a fraud model uses source country, device, and transaction velocity.\n\nIf country field suddenly becomes missing for one partner, model outcomes drift fast.\n\nData quality gates should include:\n- required fields complete,\n- invalid format rate,\n- duplicate transaction ratio,\n- delayed arrival windows,\n- and reconciliation consistency.\n\nFor production decisions, missing critical fields should fail fast and route for review.",
+    "commonMistakes": "Assuming upstream completeness implies downstream trust.\n\nMonitoring quality only as a dashboard and not linking it to behavior lock.\n\nNo ownership per data source."
+  },
+  {
     "id": "tpm-data-retention-deletion-fintech",
     "track": "TPM",
     "category": "Security & Compliance",
@@ -2844,6 +3040,55 @@ export const generatedQuestions: Question[] = [
     "commonMistakes": "A common mistake is using humans as decoration. If reviewers cannot override or understand the AI, oversight is weak.\n\nAnother mistake is creating more alerts than humans can handle. A huge backlog can be worse than no review.\n\nA third mistake is not feeding review outcomes back into evaluation."
   },
   {
+    "id": "tpm-incident-commander-role",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "What is the Incident Commander role in fintech incident handling, and how should it operate?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "In a real fintech outage, everyone can work on parts. Someone still needs one person making decisions.\n\nBeginner perspective:\n\n```txt\nsomeone owns the now\nsomeone coordinates updates\nsomeone tracks what changed\n```\n\nThe Incident Commander (IC) is not the best engineer. The IC is the clarity owner."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "An identity verification outage appears as failed transfers.\n\nWithout IC:\n- product changes fixes,\n- support changes scripts,\n- engineering checks errors,\n- leadership waits for updates.\n\nWith IC:\n- a designated person owns status updates,\n- one action list is visible,\n- engineering and support are synchronized,\n- leadership gets one channel and one update schedule.\n\nClear commander behavior is often the difference between controlled recovery and chaos."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I define IC responsibility in phases:\n\n1. **Start:** claim incident and set severity.\n2. **During:** coordinate triage, updates, and mitigation decisions.\n3. **Escalation:** call in needed teams, not all teams.\n4. **Resolution:** verify recovery and handover to postmortem.\n\nAlso include support for IC:\n- a short incident template,\n- a “do not discuss scope” rule during hot phase,\n- a decision log for what changed and why."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Not assigning IC early and letting confusion multiply.\n\nIC trying to solve every technical detail instead of coordinating.\n\nNo handoff notes when recovery begins."
+      }
+    ],
+    "answer": "In a real fintech outage, everyone can work on parts. Someone still needs one person making decisions.",
+    "reasoning": "I define IC responsibility in phases:\n\n1. **Start:** claim incident and set severity.\n2. **During:** coordinate triage, updates, and mitigation decisions.\n3. **Escalation:** call in needed teams, not all teams.\n4. **Resolution:** verify recovery and handover to postmortem.\n\nAlso include support for IC:\n- a short incident template,\n- a “do not discuss scope” rule during hot phase,\n- a decision log for what changed and why.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What exactly does an IC own in the first 30 minutes?",
+      "Why should communication cadence be assigned?",
+      "What is the benefit of a decision log?",
+      "How does IC reduce duplicated work?",
+      "What must happen before IC hands off to postmortem?"
+    ],
+    "interviewAnswer": "I define Incident Commander as the decision and communication owner during fintech incidents. They coordinate severity, updates, mitigation, and escalation paths, with support and engineering aligned to one action board and clear handoff criteria.",
+    "sourceLinks": [
+      {
+        "label": "AWS: Incident response roles",
+        "url": "https://aws.amazon.com/incident-response/"
+      },
+      {
+        "label": "SRE: Incident Commander model",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ],
+    "beginnerExplanation": "In a real fintech outage, everyone can work on parts. Someone still needs one person making decisions.\n\nBeginner perspective:\n\n```txt\nsomeone owns the now\nsomeone coordinates updates\nsomeone tracks what changed\n```\n\nThe Incident Commander (IC) is not the best engineer. The IC is the clarity owner.",
+    "example": "An identity verification outage appears as failed transfers.\n\nWithout IC:\n- product changes fixes,\n- support changes scripts,\n- engineering checks errors,\n- leadership waits for updates.\n\nWith IC:\n- a designated person owns status updates,\n- one action list is visible,\n- engineering and support are synchronized,\n- leadership gets one channel and one update schedule.\n\nClear commander behavior is often the difference between controlled recovery and chaos.",
+    "commonMistakes": "Not assigning IC early and letting confusion multiply.\n\nIC trying to solve every technical detail instead of coordinating.\n\nNo handoff notes when recovery begins."
+  },
+  {
     "id": "tpm-incident-management",
     "track": "TPM",
     "category": "Operations",
@@ -3138,6 +3383,55 @@ export const generatedQuestions: Question[] = [
     "commonMistakes": "A common mistake is asking for owner information without explaining why. That feels invasive and hurts completion.\n\nAnother mistake is treating all businesses the same. Industry, geography, product usage, ownership structure, and transaction volume can change risk.\n\nA third mistake is not designing resubmission. KYB often fails because data is mismatched or documents are unclear, and users need a recovery path."
   },
   {
+    "id": "tpm-learning-loop-for-foundations",
+    "track": "TPM",
+    "category": "Team Execution",
+    "level": "Foundational",
+    "question": "How do you build a learning loop so foundational TPM lessons become stronger over time?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "This lesson is about your team process, not a single incident.\n\nBeginners in interview settings sometimes give process theory only. In real TPM work, the learning loop is what keeps quality stable while moving fast.\n\nA practical loop:\n\n```txt\nmeasure what happened\nlearn what changed\nimprove the system\nrepeat\n```\n\nFor fintech, the loop should be simple, visible, and tied to real usage."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Imagine repeated issues in onboarding after product launches:\n- many support tickets,\n- high false block rate,\n- unclear handoffs.\n\nInstead of adding one more policy, set a loop:\n1. gather metrics weekly,\n2. run a short review with product, support, engineering,\n3. select one lever (copy, thresholds, routing, SLA, alerts),\n4. test and validate impact,\n5. codify improvement in SOP.\n\nThis keeps changes deliberate and documented."
+      },
+      {
+        "title": "Make it practical",
+        "body": "Build a lightweight scorecard:\n\n- one reliability metric,\n- one support metric,\n- one risk metric,\n- one user understanding metric.\n\nUse this sequence:\n\n```txt\nobservation (what happened)\ndiagnosis (why it happened)\nchange (what we changed)\nverification (did it help?)\n```\n\nIf a change fails to improve, stop expanding rollout and adjust."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Mistaking activity for learning (many initiatives, no evidence).\n\nChoosing too many experiments at once.\n\nForgetting to communicate outcome and decision to all stakeholders."
+      }
+    ],
+    "answer": "This lesson is about your team process, not a single incident.",
+    "reasoning": "Build a lightweight scorecard:\n\n- one reliability metric,\n- one support metric,\n- one risk metric,\n- one user understanding metric.\n\nUse this sequence:\n\n```txt\nobservation (what happened)\ndiagnosis (why it happened)\nchange (what we changed)\nverification (did it help?)\n```\n\nIf a change fails to improve, stop expanding rollout and adjust.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What metrics would you track in a beginner TPM learning loop?",
+      "Why is weekly cadence useful?",
+      "What is the difference between “doing a project” and “running a learning loop”?",
+      "How do you avoid change fatigue?",
+      "What does good closure look like in this loop?"
+    ],
+    "interviewAnswer": "I run a lightweight, visible learning loop with clear metrics, single-purpose experiments, and documented outcomes. In fintech this avoids repeated churn by making product decisions evidence-based and repeatable across teams and launches.",
+    "sourceLinks": [
+      {
+        "label": "Toyota Kata: Continuous improvement principles",
+        "url": "https://www.toyota-global.com/"
+      },
+      {
+        "label": "Lean Startup: Build-measure-learn",
+        "url": "https://www.pmi.org/"
+      }
+    ],
+    "beginnerExplanation": "This lesson is about your team process, not a single incident.\n\nBeginners in interview settings sometimes give process theory only. In real TPM work, the learning loop is what keeps quality stable while moving fast.\n\nA practical loop:\n\n```txt\nmeasure what happened\nlearn what changed\nimprove the system\nrepeat\n```\n\nFor fintech, the loop should be simple, visible, and tied to real usage.",
+    "example": "Imagine repeated issues in onboarding after product launches:\n- many support tickets,\n- high false block rate,\n- unclear handoffs.\n\nInstead of adding one more policy, set a loop:\n1. gather metrics weekly,\n2. run a short review with product, support, engineering,\n3. select one lever (copy, thresholds, routing, SLA, alerts),\n4. test and validate impact,\n5. codify improvement in SOP.\n\nThis keeps changes deliberate and documented.",
+    "commonMistakes": "Mistaking activity for learning (many initiatives, no evidence).\n\nChoosing too many experiments at once.\n\nForgetting to communicate outcome and decision to all stakeholders."
+  },
+  {
     "id": "tpm-ledger-balances-holds",
     "track": "TPM",
     "category": "Fintech Infrastructure",
@@ -3234,6 +3528,55 @@ export const generatedQuestions: Question[] = [
     "beginnerExplanation": "LLM features have product economics. Every request can carry cost, latency, and quality tradeoffs.\n\nThe beginner mistake is picking the strongest model for everything. That may work in a demo but fail in production if responses are too slow or too expensive.\n\nThe TPM needs to think in product tiers:\n\n```txt\nHigh-quality model:\nBetter reasoning, higher cost, often higher latency.\n\nSmaller or faster model:\nLower cost and faster, but may need narrower tasks or stricter guardrails.\n\nCached or reused output:\nFast and cheap when the answer does not need fresh reasoning.\n\nHuman review:\nSlower and more expensive, but safer for high-risk outcomes.\n```",
     "example": "Imagine an AI support assistant in a remittance app.\n\nNot every task needs the same model:\n\n```txt\nClassify ticket category:\nFast, cheap model may be enough.\n\nSummarize long case history:\nMay need a model with larger context.\n\nDraft customer response for failed transfer:\nNeeds accuracy and policy grounding.\n\nRecommend fraud action:\nMay need human review regardless of model.\n```\n\nThe TPM should map task risk and complexity before choosing model strategy.",
     "commonMistakes": "A common mistake is optimizing cost before defining acceptable quality. Cheap wrong answers are expensive.\n\nAnother mistake is optimizing quality without user patience. A perfect answer that takes too long may not work in support.\n\nA third mistake is ignoring usage growth. A feature that is affordable with 1,000 requests may become painful at 1 million."
+  },
+  {
+    "id": "tpm-merchant-risk-onboarding-checklist",
+    "track": "TPM",
+    "category": "Product Strategy",
+    "level": "Foundational",
+    "question": "What should be in a merchant risk onboarding checklist for fintech marketplace products?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Merchant onboarding in fintech is not just a setup flow; it is a risk gate.\n\nFor beginners, think like this:\n\n```txt\nidentity\nbusiness legitimacy\nactivity pattern\nongoing monitoring\n```\n\nWithout a checklist, risk checks become ad-hoc and support escalates faster."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Suppose onboarding allows merchants from multiple jurisdictions and industry types.\n\nAn onboarding checklist should validate at least:\n- business registration,\n- beneficial owner clarity,\n- banking/settlement details,\n- transaction pattern expectations,\n- and abuse checks.\n\nThe checklist helps reduce bad actors while not slowing legitimate merchants more than needed."
+      },
+      {
+        "title": "Make it practical",
+        "body": "Create a staged checklist:\n\n1. static checks: identity and document completeness,\n2. dynamic checks: sanctions list and exposure signals,\n3. operational checks: settlement test transaction and dispute route,\n4. policy checks: accepted merchant types and exclusions,\n5. periodic reviews: recurring re-evaluation cadence.\n\nPair each item with owner and expected data source."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Only checking once and never rechecking risk profile.\n\nBlocking all merchants with one rigid rule instead of risk tiers.\n\nIgnoring operational readiness after onboarding (who handles disputes, who handles chargebacks)."
+      }
+    ],
+    "answer": "Merchant onboarding in fintech is not just a setup flow; it is a risk gate.",
+    "reasoning": "Create a staged checklist:\n\n1. static checks: identity and document completeness,\n2. dynamic checks: sanctions list and exposure signals,\n3. operational checks: settlement test transaction and dispute route,\n4. policy checks: accepted merchant types and exclusions,\n5. periodic reviews: recurring re-evaluation cadence.\n\nPair each item with owner and expected data source.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What are the core components of merchant risk onboarding?",
+      "Why must merchant risk checks be periodic?",
+      "How does a staged checklist improve speed and safety?",
+      "What ownership is needed after onboarding completion?",
+      "What does “re-check” prevent?"
+    ],
+    "interviewAnswer": "I set a practical merchant onboarding checklist across identity, activity, and operations, with explicit owners and periodic reviews. The checklist prevents both fraud exposure and unnecessary onboarding friction by replacing ad-hoc decisions with a structured risk framework.",
+    "sourceLinks": [
+      {
+        "label": "Stripe: Marketplace risk best practices",
+        "url": "https://stripe.com/docs/radar"
+      },
+      {
+        "label": "Acquiring.com: Merchant due diligence",
+        "url": "https://www.acquiring.com/"
+      }
+    ],
+    "beginnerExplanation": "Merchant onboarding in fintech is not just a setup flow; it is a risk gate.\n\nFor beginners, think like this:\n\n```txt\nidentity\nbusiness legitimacy\nactivity pattern\nongoing monitoring\n```\n\nWithout a checklist, risk checks become ad-hoc and support escalates faster.",
+    "example": "Suppose onboarding allows merchants from multiple jurisdictions and industry types.\n\nAn onboarding checklist should validate at least:\n- business registration,\n- beneficial owner clarity,\n- banking/settlement details,\n- transaction pattern expectations,\n- and abuse checks.\n\nThe checklist helps reduce bad actors while not slowing legitimate merchants more than needed.",
+    "commonMistakes": "Only checking once and never rechecking risk profile.\n\nBlocking all merchants with one rigid rule instead of risk tiers.\n\nIgnoring operational readiness after onboarding (who handles disputes, who handles chargebacks)."
   },
   {
     "id": "tpm-merchant-underwriting-onboarding",
@@ -4804,6 +5147,55 @@ export const generatedQuestions: Question[] = [
     "commonMistakes": "A common mistake is prioritizing by alert time only. A low-risk alert from five hours ago may matter less than a high-risk transfer that settles in fifteen minutes.\n\nAnother mistake is hiding the reason for the alert. If reviewers cannot see why something was flagged, they cannot build trust or correct bad rules.\n\nA third mistake is measuring only queue volume. A smaller queue with better precision may be healthier than a big queue that looks productive but wastes reviewer time."
   },
   {
+    "id": "tpm-risk-tiering-playbook",
+    "track": "TPM",
+    "category": "Risk & Compliance",
+    "level": "Foundational",
+    "question": "How do you build a practical risk-tiering playbook for fintech support and automation?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Not all fintech risks need the same response speed. The key is a shared way to classify severity into tiers that everyone acts on.\n\nSimple beginner view:\n\n```txt\ntier 1 = immediate money or safety risk\ntier 2 = service quality risk\ntier 3 = convenience or optimization issues\n```\n\nThis avoids emotionally driven prioritization."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Consider three events:\n- duplicate transfer attempts (high risk),\n- delayed app greeting text,\n- delayed analytics report.\n\nOnly the first likely becomes Tier 1.\n\nIn a playbook, define for each tier:\n- response owner,\n- update speed,\n- communication audience,\n- acceptance criteria.\n\nFor fintech, Tier 1 usually includes any unresolved money movement impact."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I keep a tier table:\n\n```txt\nrisk area | impact | example | response target | owner\nmoney movement | blocked transfer | card-to-bank fail | immediate | incident + risk\ncompliance | false positive block | identity flagged | same-day | compliance + product\nux friction | label typo | dashboard issue | scheduled | product\n```\n\nThen pair with escalation thresholds, so nobody debates when to wake on-call."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Using one priority level for every risk.\n\nNot reviewing tier definitions after incidents.\n\nTiering only with words and no measurable criteria."
+      }
+    ],
+    "answer": "Not all fintech risks need the same response speed. The key is a shared way to classify severity into tiers that everyone acts on.",
+    "reasoning": "I keep a tier table:\n\n```txt\nrisk area | impact | example | response target | owner\nmoney movement | blocked transfer | card-to-bank fail | immediate | incident + risk\ncompliance | false positive block | identity flagged | same-day | compliance + product\nux friction | label typo | dashboard issue | scheduled | product\n```\n\nThen pair with escalation thresholds, so nobody debates when to wake on-call.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What makes a risk Tier 1 in fintech?",
+      "How does tiering help reduce on-call noise?",
+      "Why do playbooks need owner and audience per tier?",
+      "Give one example where risk is high but not urgent.",
+      "How do you refresh tier definitions over time?"
+    ],
+    "interviewAnswer": "I define risk tiers with explicit owners, response targets, and escalation channels. A risk-tiering playbook helps teams respond consistently and proportionally, especially when money movement, compliance, and user trust are involved.",
+    "sourceLinks": [
+      {
+        "label": "Basel Committee: Operational risk principles",
+        "url": "https://www.bis.org/bcbs/operational_risk.htm"
+      },
+      {
+        "label": "FCA: Operational resilience guidance",
+        "url": "https://www.fca.org.uk/"
+      }
+    ],
+    "beginnerExplanation": "Not all fintech risks need the same response speed. The key is a shared way to classify severity into tiers that everyone acts on.\n\nSimple beginner view:\n\n```txt\ntier 1 = immediate money or safety risk\ntier 2 = service quality risk\ntier 3 = convenience or optimization issues\n```\n\nThis avoids emotionally driven prioritization.",
+    "example": "Consider three events:\n- duplicate transfer attempts (high risk),\n- delayed app greeting text,\n- delayed analytics report.\n\nOnly the first likely becomes Tier 1.\n\nIn a playbook, define for each tier:\n- response owner,\n- update speed,\n- communication audience,\n- acceptance criteria.\n\nFor fintech, Tier 1 usually includes any unresolved money movement impact.",
+    "commonMistakes": "Using one priority level for every risk.\n\nNot reviewing tier definitions after incidents.\n\nTiering only with words and no measurable criteria."
+  },
+  {
     "id": "tpm-roadmap-cross-functional-pressure",
     "track": "TPM",
     "category": "Roadmap & Prioritization",
@@ -4900,6 +5292,55 @@ export const generatedQuestions: Question[] = [
     "beginnerExplanation": "Rollback readiness is not “if something goes wrong, we’ll figure it out.” It means decisions were pre-made so action is immediate.\n\nIn fintech, rollback matters because some mistakes become customer trust incidents within minutes.\n\nTeach yourself this split:\n\n```txt\ndetect\ndecide\ndisable\nstabilize\nreconcile\n```\n\nIf rollback takes too long, you lose both users and confidence.",
     "example": "Suppose a new payout risk setting goes out to 25% of users and support complaints triple.\n\nIf no rollback plan exists:\n- you debate ownership,\n- you inspect logs for 20 minutes,\n- money movement impact continues rising.\n\nWith readiness plan:\n\n- feature flag exists for instant disable,\n- decision owner is known,\n- success/failure thresholds are pre-defined,\n- downstream reconciliation and support messaging are prepared.\n\nThe team can stop exposure first, then investigate deeply.",
     "commonMistakes": "Rolling back only UI and leaving backend logic active.\n\nNo pre-agreed conditions, causing debate during crisis.\n\nForgetting data reconciliation after rollback and losing traceability."
+  },
+  {
+    "id": "tpm-saas-audit-readiness",
+    "track": "TPM",
+    "category": "Governance",
+    "level": "Foundational",
+    "question": "What should a TPM verify before a fintech audit request around AI and payments?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Audits usually check evidence, not opinions. Beginners should ask: what can we show quickly that proves process works?\n\nFor fintech AI and payments, your readiness mindset is:\n\n```txt\npolicy\nprocess\nevidence\ncontinuous monitoring\n```\n\nYou do not need perfect maturity, but you need traceable records and ownership."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Before an audit, teams may realize they can’t prove:\n- why a control decision was made,\n- who approved a high-risk change,\n- how long incident response took,\n- whether users were informed correctly.\n\nReadiness means pre-collecting:\n- policy references,\n- incident summaries,\n- model/decision logs,\n- support and escalation records,\n- post-incident actions with owners.\n\nWhen this evidence is ready, audit is less painful and faster to pass."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I keep an audit readiness pack with owners:\n\n- risk and compliance policy set\n- access control map\n- key telemetry and logs\n- incident postmortem links\n- training and handoff evidence\n- rollback and change-control evidence\n\nThe pack should map each control to a document or log source so reviewers can confirm quickly."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Preparing evidence during the audit instead of during normal operations.\n\nHaving no owner for evidence collection.\n\nTreating AI and payment logs separately without linking decision outcomes."
+      }
+    ],
+    "answer": "Audits usually check evidence, not opinions. Beginners should ask: what can we show quickly that proves process works?",
+    "reasoning": "I keep an audit readiness pack with owners:\n\n- risk and compliance policy set\n- access control map\n- key telemetry and logs\n- incident postmortem links\n- training and handoff evidence\n- rollback and change-control evidence\n\nThe pack should map each control to a document or log source so reviewers can confirm quickly.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What evidence should prove an AI decision path?",
+      "Why is audit readiness a continuous process?",
+      "What control evidence is often forgotten in fintech?",
+      "How does an owner map improve compliance readiness?",
+      "What helps teams avoid a “panic response” to audit notices?"
+    ],
+    "interviewAnswer": "I prepare audit readiness as a living set of policy, control, and log evidence mapped to owners. For fintech, this means proving decision paths, access controls, incident handling, and user communication with reusable artifacts rather than reactive fire drills.",
+    "sourceLinks": [
+      {
+        "label": "FCA: Supervisory statements on readiness",
+        "url": "https://www.fca.org.uk/firms"
+      },
+      {
+        "label": "OCC: Third-party risk management expectations",
+        "url": "https://www.occ.treas.gov/news-and-awareness/publications"
+      }
+    ],
+    "beginnerExplanation": "Audits usually check evidence, not opinions. Beginners should ask: what can we show quickly that proves process works?\n\nFor fintech AI and payments, your readiness mindset is:\n\n```txt\npolicy\nprocess\nevidence\ncontinuous monitoring\n```\n\nYou do not need perfect maturity, but you need traceable records and ownership.",
+    "example": "Before an audit, teams may realize they can’t prove:\n- why a control decision was made,\n- who approved a high-risk change,\n- how long incident response took,\n- whether users were informed correctly.\n\nReadiness means pre-collecting:\n- policy references,\n- incident summaries,\n- model/decision logs,\n- support and escalation records,\n- post-incident actions with owners.\n\nWhen this evidence is ready, audit is less painful and faster to pass.",
+    "commonMistakes": "Preparing evidence during the audit instead of during normal operations.\n\nHaving no owner for evidence collection.\n\nTreating AI and payment logs separately without linking decision outcomes."
   },
   {
     "id": "tpm-sanctions-screening-false-positives",
@@ -5439,6 +5880,55 @@ export const generatedQuestions: Question[] = [
     "beginnerExplanation": "Support routing is the difference between a stable team and a collapsing queue.\n\nBeginners often see support as “a channel after deployment.” In fintech, support routing should be built before launch because users discover issues fast.\n\nUse this beginner lens:\n\n```txt\nuser issue -> issue class -> team owner -> expected resolution path\n```\n\nA routing matrix avoids repeated reassignments.",
     "example": "Users report three issues:\n- delayed transfer status,\n- blocked card due to AI fraud rule,\n- invoice mismatch in statements.\n\nWithout a matrix, all land in one queue and take longer.\n\nWith routing:\n- transfer status delays go to payments + operations,\n- AI fraud blocks go to risk + model governance,\n- statement mismatch goes to billing reconciliation.\n\nEvery class also has escalation depth:\n- L1 first response,\n- L2 technical,\n- L3 risk/legal when needed.",
     "commonMistakes": "Routing without impact classes causes repeated misrouting.\n\nNo escalation policy for high-risk categories.\n\nUnclear ownership between AI and payments teams."
+  },
+  {
+    "id": "tpm-support-ticket-correlations",
+    "track": "TPM",
+    "category": "Support Operations",
+    "level": "Foundational",
+    "question": "How do you use support ticket correlations to find real fintech platform issues faster?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "One ticket can be a user issue. Many similar tickets can be an incident.\n\nBeginners often fix symptoms before identifying patterns. Correlation analysis is the bridge.\n\nUse three fields from support intake:\n\n```txt\ntime\nfeature\nerror signature\nuser segment\n```\n\nWhen these align together, teams should investigate as one underlying issue."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "A surge appears:\n- “Could not upload bank statement”\n- “Upload fails with same error”\n- “Statements not visible in status page”\n\nAt first these seem separate support tickets. Correlated with time and feature, they may be one API timeout issue.\n\nRun correlation with a quick pass:\n1. group by feature and error text,\n2. compare timestamps around spikes,\n3. check release/version or partner changes at same time,\n4. verify whether external dependency had anomalies.\n\nIf correlation confirms, route as incident before manual ticket cleanup."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I keep a correlation playbook:\n\n1. pull top rising keywords by 15-minute windows,\n2. compare against release and dependency timeline,\n3. map to impacted cohorts,\n4. create one parent ticket for root-cause tracking,\n5. map duplicate tickets to the parent.\n\nThis protects teams from repeating fixes across duplicates and gives leadership one truth."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Treating support tickets as unrelated noise.\n\nIgnoring timing and segment context.\n\nAssigning fixes before confirming if one systemic cause exists."
+      }
+    ],
+    "answer": "One ticket can be a user issue. Many similar tickets can be an incident.",
+    "reasoning": "I keep a correlation playbook:\n\n1. pull top rising keywords by 15-minute windows,\n2. compare against release and dependency timeline,\n3. map to impacted cohorts,\n4. create one parent ticket for root-cause tracking,\n5. map duplicate tickets to the parent.\n\nThis protects teams from repeating fixes across duplicates and gives leadership one truth.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "Which three dimensions reveal ticket correlation strongest?",
+      "When should duplicate tickets become one incident ticket?",
+      "How do cohort tags improve correlation quality?",
+      "Why is a parent incident ticket useful?",
+      "What happens if you skip this step in a fintech incident?"
+    ],
+    "interviewAnswer": "I correlate support tickets by feature, error, time window, and user segment before deciding on individual fixes. If correlation is strong, we create one incident parent and drive one root-cause flow so recovery is coherent and not fragmented.",
+    "sourceLinks": [
+      {
+        "label": "Gainsight: Product support analytics",
+        "url": "https://www.gainsight.com/blog/customer-support-metrics/"
+      },
+      {
+        "label": "Atlassian: Ticket tagging and triage best practices",
+        "url": "https://www.atlassian.com/software/jira/guides/getting-started/articles/tips-for-using-jira-workflows"
+      }
+    ],
+    "beginnerExplanation": "One ticket can be a user issue. Many similar tickets can be an incident.\n\nBeginners often fix symptoms before identifying patterns. Correlation analysis is the bridge.\n\nUse three fields from support intake:\n\n```txt\ntime\nfeature\nerror signature\nuser segment\n```\n\nWhen these align together, teams should investigate as one underlying issue.",
+    "example": "A surge appears:\n- “Could not upload bank statement”\n- “Upload fails with same error”\n- “Statements not visible in status page”\n\nAt first these seem separate support tickets. Correlated with time and feature, they may be one API timeout issue.\n\nRun correlation with a quick pass:\n1. group by feature and error text,\n2. compare timestamps around spikes,\n3. check release/version or partner changes at same time,\n4. verify whether external dependency had anomalies.\n\nIf correlation confirms, route as incident before manual ticket cleanup.",
+    "commonMistakes": "Treating support tickets as unrelated noise.\n\nIgnoring timing and segment context.\n\nAssigning fixes before confirming if one systemic cause exists."
   },
   {
     "id": "tpm-suspicious-recipient-network-analysis",
