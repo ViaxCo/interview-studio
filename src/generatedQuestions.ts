@@ -2109,6 +2109,55 @@ export const generatedQuestions: Question[] = [
     "commonMistakes": "A common mistake is storing only the final limit. Without reason codes and model version, the decision is hard to explain later.\n\nAnother mistake is using vague messages like \"not eligible.\" Credit products often need clearer reasons and compliant notices.\n\nA third mistake is ignoring support. Customers will ask why the decision happened, and support needs safe, approved explanations."
   },
   {
+    "id": "tpm-customer-impact-map",
+    "track": "TPM",
+    "category": "Product Strategy",
+    "level": "Foundational",
+    "question": "How do you map and communicate customer impact before changing fintech flows?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Impact mapping means seeing who is affected before and during a product change.\n\nFor beginners, avoid “all customers” thinking. Impact is usually uneven.\n\nUse:\n\n```txt\nwho\nwhat action\nwhat breakage type\nwhat support risk\n```\n\nThis becomes a practical planning tool for fintech changes."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Example: adding a stronger fraud check in checkout.\n\nWithout mapping, the team may miss:\n- high-frequency SME merchants,\n- international corridors,\n- mobile-only segments.\n\nWith mapping, you create affected segments and likely outcomes:\n\n- segment A: false-positive increase expected\n- segment B: longer review time\n- segment C: minor UI timing changes\n\nThen you plan support scripts and communication based on segment risk."
+      },
+      {
+        "title": "Make it practical",
+        "body": "Build a one-page impact map:\n\n```txt\nsegment | frequency | flow touched | expected impact | support burden | mitigation\n```\n\nPilot before broad release for the highest-risk segment and use early feedback to adjust thresholds.\n\nPair with a communication matrix:\n- internal teams,\n- support team,\n- external users."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Assuming uniform user behavior and impact.\n\nMaking changes first and mapping impact later.\n\nCommunicating with only broad terms, no segment detail."
+      }
+    ],
+    "answer": "Impact mapping means seeing who is affected before and during a product change.",
+    "reasoning": "Build a one-page impact map:\n\n```txt\nsegment | frequency | flow touched | expected impact | support burden | mitigation\n```\n\nPilot before broad release for the highest-risk segment and use early feedback to adjust thresholds.\n\nPair with a communication matrix:\n- internal teams,\n- support team,\n- external users.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "Why is impact mapping more practical than a single customer statement?",
+      "What does segment-level planning help with?",
+      "Which flow changes usually need extra support scripts?",
+      "How do you choose a pilot segment?",
+      "How does impact mapping reduce trust risk?"
+    ],
+    "interviewAnswer": "I map impact by user segment and action before rollout: who is touched, what changes, and what support load rises. This allows targeted rollout, clearer communication, and safer decisions for high-value and high-risk customers.",
+    "sourceLinks": [
+      {
+        "label": "Stripe: Customer impact assessment",
+        "url": "https://stripe.com/docs/radar"
+      },
+      {
+        "label": "Intercom: Customer communication playbook",
+        "url": "https://www.intercom.com/help/en/articles/170-how-to-communicate-with-your-customers"
+      }
+    ],
+    "beginnerExplanation": "Impact mapping means seeing who is affected before and during a product change.\n\nFor beginners, avoid “all customers” thinking. Impact is usually uneven.\n\nUse:\n\n```txt\nwho\nwhat action\nwhat breakage type\nwhat support risk\n```\n\nThis becomes a practical planning tool for fintech changes.",
+    "example": "Example: adding a stronger fraud check in checkout.\n\nWithout mapping, the team may miss:\n- high-frequency SME merchants,\n- international corridors,\n- mobile-only segments.\n\nWith mapping, you create affected segments and likely outcomes:\n\n- segment A: false-positive increase expected\n- segment B: longer review time\n- segment C: minor UI timing changes\n\nThen you plan support scripts and communication based on segment risk.",
+    "commonMistakes": "Assuming uniform user behavior and impact.\n\nMaking changes first and mapping impact later.\n\nCommunicating with only broad terms, no segment detail."
+  },
+  {
     "id": "tpm-data-drift-monitoring",
     "track": "TPM",
     "category": "AI Product Readiness",
@@ -2499,6 +2548,55 @@ export const generatedQuestions: Question[] = [
     "beginnerExplanation": "Enterprise permissions answer a simple question: who is allowed to do what, to which data, and who can prove what happened later?\n\nThe beginner mistake is treating permissions as a few checkboxes. In real enterprise products, permissions affect security, compliance, support, sales, onboarding, customer trust, and incident response.\n\nThere are usually three related ideas:\n\n```txt\nRole:\nA named bundle of permissions, such as Owner, Admin, Analyst, Finance user, or Viewer.\n\nPermission:\nA specific action, such as invite user, approve payout, export report, edit billing, or view audit log.\n\nAuditability:\nThe ability to see who did what, when, from where, and what changed.\n```\n\nFor a TPM, the job is not to invent random roles. The job is to understand customer workflows, risk, compliance needs, and administrative reality.",
     "example": "Imagine a business payments product. A customer says: \"We need team accounts before we can use this.\"\n\nThat request hides several product questions:\n\n1. Who can add team members?\n2. Who can create a payout?\n3. Who can approve a payout?\n4. Who can see recipient bank details?\n5. Who can export reports?\n6. Who can change billing or limits?\n7. Who can view audit logs?\n8. What happens when an employee leaves?\n\nA weak answer says, \"We will add Admin and Member.\"\n\nA stronger answer starts with workflows and risk:\n\n```txt\nWorkflow:\nBusiness sends supplier payments.\n\nRisky actions:\n- Add or edit recipient\n- Create payout\n- Approve payout\n- Raise transaction limit\n- Export financial report\n- Invite user\n- Change role\n- View sensitive recipient details\n\nLower-risk actions:\n- View payment status\n- Download own receipt\n- View masked recipient details\n```\n\nNow the team can design roles that match real jobs.",
     "commonMistakes": "A common mistake is designing roles around internal implementation instead of customer jobs.\n\nAnother mistake is forgetting audit logs until after enterprise customers ask for them. If the product handles money, identity, health, privacy, or admin actions, auditability is part of the product.\n\nA third mistake is letting every permission become fully custom too early. Custom roles are powerful, but they add complexity to UI, support, testing, docs, and permission bugs."
+  },
+  {
+    "id": "tpm-execution-readiness-metrics",
+    "track": "TPM",
+    "category": "Product Operations",
+    "level": "Foundational",
+    "question": "What readiness metrics should a TPM track before scaling a fintech AI or payments feature?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Scaling too soon can amplify a small issue into a major incident.\n\nReadiness is not hype; it is evidence.\n\nTrack three layers:\n\n```txt\nstability\nsupport burden\nrisk outcomes\n```\n\nIf all three are stable across the pilot cohort, scale decisions are easier."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "You piloted a new identity risk model with 10% of users.\n\nBefore scaling to 60%, check:\n- incident rate under pilot vs control,\n- support ticket per 1,000 actions,\n- manual override ratio,\n- latency and failure outcomes.\n\nIf manual override doubles, model behavior may need revision before full scale."
+      },
+      {
+        "title": "Make it practical",
+        "body": "Create a readiness decision matrix:\n\n```txt\nmetric | baseline | pilot current | threshold | scale decision\n```\n\nExample decisions:\n- if override ratio is controlled -> proceed,\n- if support spikes -> pause and adjust prompts/rules,\n- if financial errors rise -> reopen root-cause loop.\n\nKeep a rollback path in place during scaling."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Scaling on positive business conversion alone.\n\nNo clear statistical or operational comparison to baseline.\n\nIgnoring support burden as a readiness signal."
+      }
+    ],
+    "answer": "Scaling too soon can amplify a small issue into a major incident.",
+    "reasoning": "Create a readiness decision matrix:\n\n```txt\nmetric | baseline | pilot current | threshold | scale decision\n```\n\nExample decisions:\n- if override ratio is controlled -> proceed,\n- if support spikes -> pause and adjust prompts/rules,\n- if financial errors rise -> reopen root-cause loop.\n\nKeep a rollback path in place during scaling.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What three metrics are essential before scaling?",
+      "Why compare against baseline and control?",
+      "Which signal should block scaling immediately?",
+      "How do rollback options affect scaling confidence?",
+      "How do you prove readiness to leadership?"
+    ],
+    "interviewAnswer": "I scale only when readiness metrics are stable: core reliability, support load, and risk controls. I compare against baseline and keep rollback safeguards while gradually increasing rollout until confidence remains strong.",
+    "sourceLinks": [
+      {
+        "label": "Google Analytics: Product metrics for launches",
+        "url": "https://support.google.com/analytics/answer/1012040"
+      },
+      {
+        "label": "Lean Analytics: One metric that matters",
+        "url": "https://leananalyticsbook.com/"
+      }
+    ],
+    "beginnerExplanation": "Scaling too soon can amplify a small issue into a major incident.\n\nReadiness is not hype; it is evidence.\n\nTrack three layers:\n\n```txt\nstability\nsupport burden\nrisk outcomes\n```\n\nIf all three are stable across the pilot cohort, scale decisions are easier.",
+    "example": "You piloted a new identity risk model with 10% of users.\n\nBefore scaling to 60%, check:\n- incident rate under pilot vs control,\n- support ticket per 1,000 actions,\n- manual override ratio,\n- latency and failure outcomes.\n\nIf manual override doubles, model behavior may need revision before full scale.",
+    "commonMistakes": "Scaling on positive business conversion alone.\n\nNo clear statistical or operational comparison to baseline.\n\nIgnoring support burden as a readiness signal."
   },
   {
     "id": "tpm-experiment-design-risk",
@@ -3089,6 +3187,55 @@ export const generatedQuestions: Question[] = [
     "commonMistakes": "Not assigning IC early and letting confusion multiply.\n\nIC trying to solve every technical detail instead of coordinating.\n\nNo handoff notes when recovery begins."
   },
   {
+    "id": "tpm-incident-drill-runbook",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "Why should fintech teams run incident drills before a major payments release?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Incident readiness is tested before the first real emergency.\n\nBeginners think drills are optional training. In fintech, they are operational rehearsal for high-stakes moments.\n\nUse this purpose:\n\n```txt\npractice coordination\npractice communication\npractice escalation\nmeasure gaps\n```\n\nDrills reveal weak links when no customer impact is happening."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Before a payroll release, run a scripted scenario:\n\n- webhook delivery delayed\n- payment status mismatch appears\n- support queue spikes\n\nEach participant plays a role:\n- incident commander,\n- support lead,\n- engineering owner,\n- risk/compliance observer.\n\nAfter drill, track what happened:\n- how fast ownership formed,\n- whether update rhythm stayed stable,\n- if escalation was right,\n- if recovery action was executed safely.\n\nThis creates real readiness, not theoretical."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I run short recurring drills:\n\n1. **Setup:** realistic, realistic enough to force action.\n2. **Execution:** 45-minute simulation with expected decision points.\n3. **Debrief:** one-page gap list.\n4. **Action:** fix one process weakness before the next week.\n\nUse a scorecard:\n- owner assignment time\n- first update time\n- correct routing rate\n- post-drill action closure"
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Creating ultra-long drills with no business relevance.\n\nInviting too many participants and losing role clarity.\n\nTreating drill outcomes as optional reports."
+      }
+    ],
+    "answer": "Incident readiness is tested before the first real emergency.",
+    "reasoning": "I run short recurring drills:\n\n1. **Setup:** realistic, realistic enough to force action.\n2. **Execution:** 45-minute simulation with expected decision points.\n3. **Debrief:** one-page gap list.\n4. **Action:** fix one process weakness before the next week.\n\nUse a scorecard:\n- owner assignment time\n- first update time\n- correct routing rate\n- post-drill action closure",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What does a fintech incident drill protect against?",
+      "Which roles should be mandatory in a fintech incident drill?",
+      "What are two practical metrics to track during simulation?",
+      "How do drills improve confidence before launch?",
+      "Why should drill actions produce real follow-up tasks?"
+    ],
+    "interviewAnswer": "I use incident drills to validate ownership, communication, escalation, and recovery behavior before high-risk releases. The goal is clear action under pressure, then concrete process fixes from learned gaps.",
+    "sourceLinks": [
+      {
+        "label": "Google: Incident simulation practices",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "label": "AWS: Tabletop exercises for incident response",
+        "url": "https://aws.amazon.com/incident-response/"
+      }
+    ],
+    "beginnerExplanation": "Incident readiness is tested before the first real emergency.\n\nBeginners think drills are optional training. In fintech, they are operational rehearsal for high-stakes moments.\n\nUse this purpose:\n\n```txt\npractice coordination\npractice communication\npractice escalation\nmeasure gaps\n```\n\nDrills reveal weak links when no customer impact is happening.",
+    "example": "Before a payroll release, run a scripted scenario:\n\n- webhook delivery delayed\n- payment status mismatch appears\n- support queue spikes\n\nEach participant plays a role:\n- incident commander,\n- support lead,\n- engineering owner,\n- risk/compliance observer.\n\nAfter drill, track what happened:\n- how fast ownership formed,\n- whether update rhythm stayed stable,\n- if escalation was right,\n- if recovery action was executed safely.\n\nThis creates real readiness, not theoretical.",
+    "commonMistakes": "Creating ultra-long drills with no business relevance.\n\nInviting too many participants and losing role clarity.\n\nTreating drill outcomes as optional reports."
+  },
+  {
     "id": "tpm-incident-management",
     "track": "TPM",
     "category": "Operations",
@@ -3579,6 +3726,55 @@ export const generatedQuestions: Question[] = [
     "commonMistakes": "Only checking once and never rechecking risk profile.\n\nBlocking all merchants with one rigid rule instead of risk tiers.\n\nIgnoring operational readiness after onboarding (who handles disputes, who handles chargebacks)."
   },
   {
+    "id": "tpm-merchant-risk-thresholds",
+    "track": "TPM",
+    "category": "Risk & Compliance",
+    "level": "Foundational",
+    "question": "How do you set and monitor merchant risk thresholds that can evolve over time?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Risk thresholds are a product control, not a static legal checkbox.\n\nFor fintech merchants, beginners should track:\n\n```txt\nwhat threshold means\nwho set it\nwho reviews it\nwhat triggers change\n```\n\nThresholds change as fraud patterns and user mix shift."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Suppose you set a velocity-based review threshold at 20 transfers/hour.\n\nIf conditions change and fraud increases, that threshold may be too high.\n\nA mature approach:\n- define initial thresholds,\n- monitor alert/false-positive rates,\n- run weekly review against outcomes,\n- adjust only with documented rationale and communication.\n\nThresholds should have a built-in review cadence."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I define a threshold playbook:\n\n- current threshold value,\n- rationale,\n- owning team,\n- review interval,\n- change criteria,\n- expected impact if threshold moves.\n\nFor operational safety:\n- simulate threshold moves on historical data,\n- measure impact on completion and fraud,\n- communicate change to support and compliance before activation."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Changing thresholds in response to one noisy incident.\n\nMoving risk gates without recording rationale.\n\nNo review cadence and no rollback plan."
+      }
+    ],
+    "answer": "Risk thresholds are a product control, not a static legal checkbox.",
+    "reasoning": "I define a threshold playbook:\n\n- current threshold value,\n- rationale,\n- owning team,\n- review interval,\n- change criteria,\n- expected impact if threshold moves.\n\nFor operational safety:\n- simulate threshold moves on historical data,\n- measure impact on completion and fraud,\n- communicate change to support and compliance before activation.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What should every merchant risk threshold include?",
+      "Why do thresholds require explicit owners?",
+      "How do you avoid threshold overfitting?",
+      "What are two outcomes to monitor after a threshold change?",
+      "Why should threshold changes be documented?"
+    ],
+    "interviewAnswer": "I define risk thresholds with owners, rationale, and periodic review. I simulate changes before rollout, monitor fraud and user impact afterward, and only adjust with documented decisions so the control remains understandable and auditable.",
+    "sourceLinks": [
+      {
+        "label": "OCC: Merchant risk management principles",
+        "url": "https://www.occ.treas.gov/topics/supervision-and-examination/banking-and-customer-protection/bank-products/index-banking-products.html"
+      },
+      {
+        "label": "FSB: Guidelines on risk frameworks",
+        "url": "https://www.fsb.org/"
+      }
+    ],
+    "beginnerExplanation": "Risk thresholds are a product control, not a static legal checkbox.\n\nFor fintech merchants, beginners should track:\n\n```txt\nwhat threshold means\nwho set it\nwho reviews it\nwhat triggers change\n```\n\nThresholds change as fraud patterns and user mix shift.",
+    "example": "Suppose you set a velocity-based review threshold at 20 transfers/hour.\n\nIf conditions change and fraud increases, that threshold may be too high.\n\nA mature approach:\n- define initial thresholds,\n- monitor alert/false-positive rates,\n- run weekly review against outcomes,\n- adjust only with documented rationale and communication.\n\nThresholds should have a built-in review cadence.",
+    "commonMistakes": "Changing thresholds in response to one noisy incident.\n\nMoving risk gates without recording rationale.\n\nNo review cadence and no rollback plan."
+  },
+  {
     "id": "tpm-merchant-underwriting-onboarding",
     "track": "TPM",
     "category": "Fraud & Risk",
@@ -3724,6 +3920,104 @@ export const generatedQuestions: Question[] = [
     "beginnerExplanation": "A migration moves users, data, traffic, or workflows from an old system to a new one. Migrations are risky because the user may not care that a new platform is cleaner. They care whether their data is correct, the product still works, and nothing disappears.\n\nFor a TPM, the migration is a product and operations problem, not just an engineering project. You need to know what changes for users, what changes for internal teams, what data must be preserved, how the team validates correctness, and how to recover if the migration goes wrong.",
     "example": "Imagine moving scheduled transfers from an old payments service to a new orchestration platform.\n\nThe risky questions are:\n\n- Which scheduled transfers already exist?\n- Which service owns them during migration?\n- Can both systems execute the same transfer by accident?\n- What happens to transfers scheduled during the migration window?\n- How do we verify every schedule moved correctly?\n- Can we roll back?\n- What does support see if a user asks about a migrated transfer?\n\nThis is why a migration plan needs phases.\n\n```txt\nPhase 1: Inventory\n- List data, users, workflows, dependencies, and owners.\n\nPhase 2: Dual read or shadow mode\n- New system observes or mirrors behavior without owning the user outcome.\n\nPhase 3: Limited migration\n- Move a low-risk cohort or one corridor.\n\nPhase 4: Expand\n- Increase traffic or data volume after validation.\n\nPhase 5: Decommission\n- Remove old paths only after no active dependency remains.\n```",
     "commonMistakes": "A common mistake is treating migration as complete when data is copied. It is not complete until the product works, the data reconciles, and old dependencies are safely retired.\n\nAnother mistake is forgetting in-flight activity. Users may create, edit, or cancel things while migration is happening.\n\nA third mistake is assuming rollback is always easy. If the new system mutates data, the team may need a forward-fix plan instead."
+  },
+  {
+    "id": "tpm-model-cost-controls",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you control cost and latency tradeoffs in fintech AI features without hurting user trust?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "AI can improve support and risk decisions, but unbounded AI usage can become expensive and slow.\n\nBeginners often treat cost control as purely financial, forgetting user trust and latency.\n\nUse this balance:\n\n```txt\nquality\nlatency\ncost\ntrust\n```\n\nFor fintech, if latency or cost pushes up support load, trust can be damaged even if model quality is strong."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "You run a chat assistant for dispute triage.\n\nIf every message calls a large model, costs rise and responses slow at peak.\n\nStart with practical controls:\n- cache for repeated intent templates,\n- lower-cost model for classification and routing,\n- high-cost model only for complex escalations,\n- hard limits by user/action type.\n\nThis keeps throughput stable and budgets predictable."
+      },
+      {
+        "title": "Make it practical",
+        "body": "Define AI cost guardrails:\n\n1. **Model policy by request type**\n2. **Per-feature usage ceiling**\n3. **Latency SLA by request class**\n4. **Fallback when budget exceeded**\n\nTrack weekly:\n- average latency,\n- failover rate to cheaper path,\n- cost per user action,\n- quality of outcomes.\n\nIf the failover rate climbs, tune prompts or routing rules."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Optimizing only for quality without setting cost ceilings.\n\nUsing one model for all requests.\n\nNo fallback path when budget or latency thresholds are exceeded."
+      }
+    ],
+    "answer": "AI can improve support and risk decisions, but unbounded AI usage can become expensive and slow.",
+    "reasoning": "Define AI cost guardrails:\n\n1. **Model policy by request type**\n2. **Per-feature usage ceiling**\n3. **Latency SLA by request class**\n4. **Fallback when budget exceeded**\n\nTrack weekly:\n- average latency,\n- failover rate to cheaper path,\n- cost per user action,\n- quality of outcomes.\n\nIf the failover rate climbs, tune prompts or routing rules.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "Why is cost control also a user-experience concern?",
+      "Which requests are suitable for lightweight routing?",
+      "What happens without model fallback?",
+      "How do you preserve trust while reducing cost?",
+      "What would you report in a weekly AI cost review?"
+    ],
+    "interviewAnswer": "I set model-routing and cost guardrails before launch: lightweight models for routine classification, higher-cost models for edge decisions, hard limits, and fallback behavior when thresholds are hit. This balances quality, trust, and operating cost.",
+    "sourceLinks": [
+      {
+        "label": "AWS: Generative AI cost optimization",
+        "url": "https://aws.amazon.com/machine-learning/genai/cost-optimization/"
+      },
+      {
+        "label": "OpenAI: Usage and controls",
+        "url": "https://platform.openai.com/docs/guides/rate-limits"
+      }
+    ],
+    "beginnerExplanation": "AI can improve support and risk decisions, but unbounded AI usage can become expensive and slow.\n\nBeginners often treat cost control as purely financial, forgetting user trust and latency.\n\nUse this balance:\n\n```txt\nquality\nlatency\ncost\ntrust\n```\n\nFor fintech, if latency or cost pushes up support load, trust can be damaged even if model quality is strong.",
+    "example": "You run a chat assistant for dispute triage.\n\nIf every message calls a large model, costs rise and responses slow at peak.\n\nStart with practical controls:\n- cache for repeated intent templates,\n- lower-cost model for classification and routing,\n- high-cost model only for complex escalations,\n- hard limits by user/action type.\n\nThis keeps throughput stable and budgets predictable.",
+    "commonMistakes": "Optimizing only for quality without setting cost ceilings.\n\nUsing one model for all requests.\n\nNo fallback path when budget or latency thresholds are exceeded."
+  },
+  {
+    "id": "tpm-model-decision-logging",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "What should a TPM include in a minimal decision log for AI-assisted fintech actions?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "AI decisions can look simple in a dashboard, but each recommendation sits on data, context, and version state.\n\nBeginners often keep only output and ignore why it happened.\n\nDecision logging should answer:\n\n```txt\nwhat input was used\nwhat model version made the call\nwhy the action was suggested\nwhat human action followed\n```\n\nThis log is the bridge between trust and operability."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Suppose an AI model blocks a transfer for a repeat payee.\n\nWithout logs, support has to guess why.\n\nWith minimal decision logging, you can answer:\n- risk score input components,\n- model confidence,\n- policy rule used,\n- review outcome (auto, queued, approved, overridden),\n- final action and timestamp.\n\nThis lets engineering improve the model and compliance verify fairness."
+      },
+      {
+        "title": "Make it practical",
+        "body": "Create a decision log schema for every high-risk AI action:\n\n- request id\n- user segment (privacy-safe)\n- model name and version\n- input feature summary\n- score and confidence\n- recommendation\n- human decision\n- override reason\n- time to decision\n\nSet retention and access rules so logs are available during audits and incident reviews."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Logging too little detail and then searching for context later.\n\nLogging too much sensitive raw data without retention control.\n\nNot linking logs to action outcomes."
+      }
+    ],
+    "answer": "AI decisions can look simple in a dashboard, but each recommendation sits on data, context, and version state.",
+    "reasoning": "Create a decision log schema for every high-risk AI action:\n\n- request id\n- user segment (privacy-safe)\n- model name and version\n- input feature summary\n- score and confidence\n- recommendation\n- human decision\n- override reason\n- time to decision\n\nSet retention and access rules so logs are available during audits and incident reviews.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "Why is model version important in a decision log?",
+      "What minimum fields should never be omitted?",
+      "How does logging support both support teams and compliance?",
+      "What retention controls matter here?",
+      "How does a decision log help incident response?"
+    ],
+    "interviewAnswer": "I create a minimal but complete decision log schema for AI fintech actions: input summary, model version, score, recommendation, and human decision with reason. It makes outcomes auditable, improves model debugging, and supports safer incident handling.",
+    "sourceLinks": [
+      {
+        "label": "NIST AI RMF: Documentation and traceability",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      },
+      {
+        "label": "AI Now: Model transparency considerations",
+        "url": "https://ainowinstitute.org/"
+      }
+    ],
+    "beginnerExplanation": "AI decisions can look simple in a dashboard, but each recommendation sits on data, context, and version state.\n\nBeginners often keep only output and ignore why it happened.\n\nDecision logging should answer:\n\n```txt\nwhat input was used\nwhat model version made the call\nwhy the action was suggested\nwhat human action followed\n```\n\nThis log is the bridge between trust and operability.",
+    "example": "Suppose an AI model blocks a transfer for a repeat payee.\n\nWithout logs, support has to guess why.\n\nWith minimal decision logging, you can answer:\n- risk score input components,\n- model confidence,\n- policy rule used,\n- review outcome (auto, queued, approved, overridden),\n- final action and timestamp.\n\nThis lets engineering improve the model and compliance verify fairness.",
+    "commonMistakes": "Logging too little detail and then searching for context later.\n\nLogging too much sensitive raw data without retention control.\n\nNot linking logs to action outcomes."
   },
   {
     "id": "tpm-model-drift-risk-systems",
@@ -4263,6 +4557,55 @@ export const generatedQuestions: Question[] = [
     "beginnerExplanation": "A partner risk scorecard helps the company evaluate and monitor vendors or partners that affect critical fintech workflows.\n\nThe beginner mistake is doing vendor review only before signing the contract. Partners change. Their uptime, support quality, data controls, compliance posture, pricing, and incident history can become better or worse after launch.\n\nThe mental model:\n\n```txt\nPre-launch review:\nShould we use this partner?\n\nOngoing scorecard:\nIs this partner still safe and effective?\n\nExit plan:\nWhat happens if we need to leave?\n```\n\nThe TPM should make vendor risk visible to product decisions.",
     "example": "Imagine a payout partner has good pricing but frequent weekend delays.\n\nIf the scorecard tracks only cost, the partner looks great. If it tracks customer impact, it may show:\n\n```txt\nWeekend payout SLA missed 6 times\nSupport response average 18 hours\nComplaint rate doubled in one corridor\nReconciliation files delayed twice\n```\n\nThat changes the roadmap conversation.",
     "commonMistakes": "A common mistake is relying on sales promises instead of operational evidence.\n\nAnother mistake is not including exit risk. A cheap partner can become expensive if leaving is painful.\n\nA third mistake is treating all partners the same. A critical money-movement partner needs deeper monitoring than a low-risk analytics tool."
+  },
+  {
+    "id": "tpm-payment-fallback-tree",
+    "track": "TPM",
+    "category": "Payments Operations",
+    "level": "Foundational",
+    "question": "How do you design fallback flows for failed fintech payment actions?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Payments fail sometimes, and users care about recovery more than root cause details.\n\nBeginners often ask only “what broke?” while users need “what now?”\n\nA fallback tree defines what to do when a payment path cannot complete:\n\n```txt\nretry safely\nmanual hold\nuser alternative\nsupport handoff\n```\n\nThe goal is predictable recovery, not perfect automation."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Scenario: payout execution fails intermittently after card verification.\n\nA good fallback tree:\n- first failure: retry with capped delay,\n- repeated failure: move to review queue,\n- if user retries too many times: suggest alternate payment method or scheduled retry,\n- if policy violation: block and explain.\n\nEach branch should include who monitors the queue and expected time."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I define fallback branches with:\n\n1. **Decision point:** what condition triggers this branch?\n2. **Automation action:** what the system should do.\n3. **User message:** concise status and next step.\n4. **Owner:** operations/support or risk owner.\n5. **Exit criteria:** when normal flow resumes.\n\nThis helps reduce user frustration and support load during incidents."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Retrying infinitely without user communication.\n\nNo transition to manual handling.\n\nDifferent teams using different fallback messages and timelines."
+      }
+    ],
+    "answer": "Payments fail sometimes, and users care about recovery more than root cause details.",
+    "reasoning": "I define fallback branches with:\n\n1. **Decision point:** what condition triggers this branch?\n2. **Automation action:** what the system should do.\n3. **User message:** concise status and next step.\n4. **Owner:** operations/support or risk owner.\n5. **Exit criteria:** when normal flow resumes.\n\nThis helps reduce user frustration and support load during incidents.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "Why is a user-facing fallback tree essential for fintech payments?",
+      "What conditions should trigger manual review?",
+      "How do you avoid duplicate retries?",
+      "What should the support handoff include?",
+      "Which fallback state protects trust the most?"
+    ],
+    "interviewAnswer": "I design payment fallback trees with deterministic branches: automatic retry, manual review, user alternative paths, and support handoff. Each branch has condition, owner, user message, and exit condition so recovery stays consistent under stress.",
+    "sourceLinks": [
+      {
+        "label": "PCI Security Standards Council",
+        "url": "https://www.pcisecuritystandards.org/"
+      },
+      {
+        "label": "NACHA: Payment error handling guidance",
+        "url": "https://www.nacha.org/"
+      }
+    ],
+    "beginnerExplanation": "Payments fail sometimes, and users care about recovery more than root cause details.\n\nBeginners often ask only “what broke?” while users need “what now?”\n\nA fallback tree defines what to do when a payment path cannot complete:\n\n```txt\nretry safely\nmanual hold\nuser alternative\nsupport handoff\n```\n\nThe goal is predictable recovery, not perfect automation.",
+    "example": "Scenario: payout execution fails intermittently after card verification.\n\nA good fallback tree:\n- first failure: retry with capped delay,\n- repeated failure: move to review queue,\n- if user retries too many times: suggest alternate payment method or scheduled retry,\n- if policy violation: block and explain.\n\nEach branch should include who monitors the queue and expected time.",
+    "commonMistakes": "Retrying infinitely without user communication.\n\nNo transition to manual handling.\n\nDifferent teams using different fallback messages and timelines."
   },
   {
     "id": "tpm-payment-webhooks-idempotency",
@@ -4949,6 +5292,55 @@ export const generatedQuestions: Question[] = [
     "beginnerExplanation": "High-risk fintech changes are rarely technical-only. They affect support teams, regulators, and customers at the same time.\n\nBeginners usually treat release communication as marketing copy. It should be an operations artifact.\n\nUse a practical structure:\n\n```txt\nwho is affected\nwhat changes\nwhat could go wrong\nwhat support should say\nwho approves pause\n```\n\nGood release communication lowers confusion and shortens mean time to confidence.",
     "example": "Suppose you are adding a new card-blocking policy for suspicious login locations.\n\nIf the team only announces “new security update,” support may not know:\n- which alerts are expected,\n- which users should expect temporary friction,\n- whether disputes are likely.\n\nA better release communication pack includes:\n\n- internal summary for support,\n- external summary for impacted users,\n- legal/compliance notice if needed,\n- rollback criteria and decision owners.\n\nCommunication should match rollout phase:\n- pre-release: expect behavior changes,\n- live: monitor and flag anomalies,\n- post-release: share outcomes and refinements.",
     "commonMistakes": "A common mistake is over-communicating technical details and under-communicating user outcomes.\n\nAnother is missing support scripts, causing repetitive and inconsistent replies.\n\nThird is deciding to pause or rollback without pre-agreed conditions."
+  },
+  {
+    "id": "tpm-release-kickoff-health",
+    "track": "TPM",
+    "category": "Product Operations",
+    "level": "Foundational",
+    "question": "What should a TPM check before kickoff of a fintech release day?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Release day failures are often caused by missing pre-checks.\n\nFor a beginner TPM, release kickoff readiness means:\n\n```txt\nsignals healthy?\nowners available?\nfallback prepared?\nsupport informed?\n```\n\nIf all four are not true, release risk rises quickly."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Before a feature rollout in fintech:\n\n- check monitoring dashboards for baseline noise,\n- verify incident owner availability,\n- confirm rollback path and partner support contacts,\n- verify support scripts for new user-facing behavior.\n\nIf any key point is unknown, you can still decide to proceed if the risk is accepted and mitigations are in place."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I run a kickoff health check list:\n\n1. Feature smoke complete\n2. Dependency status green\n3. Incident channel staffed\n4. Alert routing confirmed\n5. Support script synced\n6. Rollback command tested in dry-run\n7. Executive update wording prepared\n\nThen I define a “go/no-go” decision and the rationale in one line."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Assuming readiness is only code-related.\n\nStarting rollout while support and monitoring are not staffed for the impacted flow.\n\nNo explicit no-go criteria when risk indicators are red."
+      }
+    ],
+    "answer": "Release day failures are often caused by missing pre-checks.",
+    "reasoning": "I run a kickoff health check list:\n\n1. Feature smoke complete\n2. Dependency status green\n3. Incident channel staffed\n4. Alert routing confirmed\n5. Support script synced\n6. Rollback command tested in dry-run\n7. Executive update wording prepared\n\nThen I define a “go/no-go” decision and the rationale in one line.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "What are the top five readiness checks for fintech release kickoff?",
+      "Why is support readiness as critical as engineering readiness?",
+      "What does a no-go decision protect?",
+      "How does rollback dry-run reduce panic?",
+      "What single document should contain the go/no-go rationale?"
+    ],
+    "interviewAnswer": "I validate a release day from product, engineering, operations, and support together. A release goes live only when baseline signals, ownership, monitoring, and rollback are confirmed, with a documented go/no-go decision.",
+    "sourceLinks": [
+      {
+        "label": "Atlassian: Release readiness checklist",
+        "url": "https://www.atlassian.com/software/jira/guides/workflows/releases"
+      },
+      {
+        "label": "Google: SRE release practices",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ],
+    "beginnerExplanation": "Release day failures are often caused by missing pre-checks.\n\nFor a beginner TPM, release kickoff readiness means:\n\n```txt\nsignals healthy?\nowners available?\nfallback prepared?\nsupport informed?\n```\n\nIf all four are not true, release risk rises quickly.",
+    "example": "Before a feature rollout in fintech:\n\n- check monitoring dashboards for baseline noise,\n- verify incident owner availability,\n- confirm rollback path and partner support contacts,\n- verify support scripts for new user-facing behavior.\n\nIf any key point is unknown, you can still decide to proceed if the risk is accepted and mitigations are in place.",
+    "commonMistakes": "Assuming readiness is only code-related.\n\nStarting rollout while support and monitoring are not staffed for the impacted flow.\n\nNo explicit no-go criteria when risk indicators are red."
   },
   {
     "id": "tpm-release-readiness",
@@ -5929,6 +6321,55 @@ export const generatedQuestions: Question[] = [
     "beginnerExplanation": "One ticket can be a user issue. Many similar tickets can be an incident.\n\nBeginners often fix symptoms before identifying patterns. Correlation analysis is the bridge.\n\nUse three fields from support intake:\n\n```txt\ntime\nfeature\nerror signature\nuser segment\n```\n\nWhen these align together, teams should investigate as one underlying issue.",
     "example": "A surge appears:\n- “Could not upload bank statement”\n- “Upload fails with same error”\n- “Statements not visible in status page”\n\nAt first these seem separate support tickets. Correlated with time and feature, they may be one API timeout issue.\n\nRun correlation with a quick pass:\n1. group by feature and error text,\n2. compare timestamps around spikes,\n3. check release/version or partner changes at same time,\n4. verify whether external dependency had anomalies.\n\nIf correlation confirms, route as incident before manual ticket cleanup.",
     "commonMistakes": "Treating support tickets as unrelated noise.\n\nIgnoring timing and segment context.\n\nAssigning fixes before confirming if one systemic cause exists."
+  },
+  {
+    "id": "tpm-support-time-boxing",
+    "track": "TPM",
+    "category": "Support Operations",
+    "level": "Foundational",
+    "question": "How do you time-box support escalations so fintech teams stay responsive during incidents?",
+    "lessonSections": [
+      {
+        "title": "Learn it",
+        "body": "Support can stall when teams get trapped in endless analysis with no user-visible progress.\n\nBeginner principle:\n\n```txt\nset time target\nset owner response\nset escalation rule\nset outcome expectation\n```\n\nTime-boxing prevents analysis paralysis while still respecting technical depth."
+      },
+      {
+        "title": "Walkthrough",
+        "body": "Case: a critical support question about payment hold appears with no clear owner.\n\nWithout time-boxing:\n- support asks engineering for deep logs;\n- no user response for hours;\n- issue grows.\n\nWith time-boxing:\n- initial review window (for example, 20 minutes),\n- if unresolved, escalate to Incident Commander or product owner,\n- if unresolved after second window, trigger customer communication + workaround.\n\nThis is disciplined urgency, not rushed decision-making."
+      },
+      {
+        "title": "Make it practical",
+        "body": "I define escalation timers by incident class:\n\n```txt\ncritical: payment blocked -> escalate in 15 min\nhigh: moderate friction -> escalate in 60 min\nmedium: usability concern -> same-day review\n```\n\nEach escalation has required outputs:\n- diagnosis snapshot,\n- workaround,\n- escalation evidence,\n- next expected update.\n\nA shared dashboard keeps everyone aligned to the same timers."
+      },
+      {
+        "title": "Common mistakes",
+        "body": "Waiting for complete certainty before escalating.\n\nUsing one timer for all issues.\n\nNot sending user updates after escalation triggers."
+      }
+    ],
+    "answer": "Support can stall when teams get trapped in endless analysis with no user-visible progress.",
+    "reasoning": "I define escalation timers by incident class:\n\n```txt\ncritical: payment blocked -> escalate in 15 min\nhigh: moderate friction -> escalate in 60 min\nmedium: usability concern -> same-day review\n```\n\nEach escalation has required outputs:\n- diagnosis snapshot,\n- workaround,\n- escalation evidence,\n- next expected update.\n\nA shared dashboard keeps everyone aligned to the same timers.",
+    "tests": "Use the prompts to check whether the idea is clear enough to explain without memorizing.",
+    "followUps": [
+      "Why does time-boxing reduce incident noise?",
+      "How should escalation timing vary by severity?",
+      "What must be shared at each timer threshold?",
+      "How does visible escalation keep teams aligned?",
+      "What user harm is reduced by timely escalation?"
+    ],
+    "interviewAnswer": "I use time-boxed escalation rules by severity, with required outputs at each threshold. It keeps support from stalling and gives users clear expectations while technical teams continue investigation.",
+    "sourceLinks": [
+      {
+        "label": "ServiceNow: Incident duration and SLAs",
+        "url": "https://www.servicenow.com/products/itsm/incident-management"
+      },
+      {
+        "label": "ITIL: Escalation principles",
+        "url": "https://www.axelos.com/resources"
+      }
+    ],
+    "beginnerExplanation": "Support can stall when teams get trapped in endless analysis with no user-visible progress.\n\nBeginner principle:\n\n```txt\nset time target\nset owner response\nset escalation rule\nset outcome expectation\n```\n\nTime-boxing prevents analysis paralysis while still respecting technical depth.",
+    "example": "Case: a critical support question about payment hold appears with no clear owner.\n\nWithout time-boxing:\n- support asks engineering for deep logs;\n- no user response for hours;\n- issue grows.\n\nWith time-boxing:\n- initial review window (for example, 20 minutes),\n- if unresolved, escalate to Incident Commander or product owner,\n- if unresolved after second window, trigger customer communication + workaround.\n\nThis is disciplined urgency, not rushed decision-making.",
+    "commonMistakes": "Waiting for complete certainty before escalating.\n\nUsing one timer for all issues.\n\nNot sending user updates after escalation triggers."
   },
   {
     "id": "tpm-suspicious-recipient-network-analysis",

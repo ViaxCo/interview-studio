@@ -475,6 +475,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-customer-impact-map",
+    "track": "TPM",
+    "category": "Product Strategy",
+    "level": "Foundational",
+    "question": "How do you map and communicate customer impact before changing fintech flows?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-data-drift-monitoring",
     "track": "TPM",
     "category": "AI Product Readiness",
@@ -557,6 +568,17 @@ export const questionSummaries: Question[] = [
     "category": "Enterprise Product",
     "level": "Intermediate",
     "question": "How would you design enterprise permissions, roles, and auditability?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-execution-readiness-metrics",
+    "track": "TPM",
+    "category": "Product Operations",
+    "level": "Foundational",
+    "question": "What readiness metrics should a TPM track before scaling a fintech AI or payments feature?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -695,6 +717,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-incident-drill-runbook",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "Why should fintech teams run incident drills before a major payments release?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-incident-management",
     "track": "TPM",
     "category": "Operations",
@@ -805,6 +838,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-merchant-risk-thresholds",
+    "track": "TPM",
+    "category": "Risk & Compliance",
+    "level": "Foundational",
+    "question": "How do you set and monitor merchant risk thresholds that can evolve over time?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-merchant-underwriting-onboarding",
     "track": "TPM",
     "category": "Fraud & Risk",
@@ -832,6 +876,28 @@ export const questionSummaries: Question[] = [
     "category": "Technical Strategy",
     "level": "Intermediate",
     "question": "How would you plan a platform or data migration?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-model-cost-controls",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you control cost and latency tradeoffs in fintech AI features without hurting user trust?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-model-decision-logging",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "What should a TPM include in a minimal decision log for AI-assisted fintech actions?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -953,6 +1019,17 @@ export const questionSummaries: Question[] = [
     "category": "Vendor & Partner Management",
     "level": "Advanced",
     "question": "How would you build a partner risk scorecard for a fintech vendor?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-payment-fallback-tree",
+    "track": "TPM",
+    "category": "Payments Operations",
+    "level": "Foundational",
+    "question": "How do you design fallback flows for failed fintech payment actions?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -1107,6 +1184,17 @@ export const questionSummaries: Question[] = [
     "category": "Product Operations",
     "level": "Foundational",
     "question": "What should a fintech release communication plan include for high-risk financial changes?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-release-kickoff-health",
+    "track": "TPM",
+    "category": "Product Operations",
+    "level": "Foundational",
+    "question": "What should a TPM check before kickoff of a fintech release day?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -1327,6 +1415,17 @@ export const questionSummaries: Question[] = [
     "category": "Support Operations",
     "level": "Foundational",
     "question": "How do you use support ticket correlations to find real fintech platform issues faster?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-support-time-boxing",
+    "track": "TPM",
+    "category": "Support Operations",
+    "level": "Foundational",
+    "question": "How do you time-box support escalations so fintech teams stay responsive during incidents?",
     "answer": "",
     "reasoning": "",
     "tests": "",
