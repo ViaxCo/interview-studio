@@ -68,6 +68,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-ai-baseline-for-production",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "What must be in place before shipping a fintech AI feature to production?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-ai-credit-underwriting",
     "track": "TPM",
     "category": "AI & Fintech",
@@ -128,6 +139,17 @@ export const questionSummaries: Question[] = [
     "category": "AI & Risk",
     "level": "Advanced",
     "question": "How would you make AI-assisted risk decisions explainable?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-ai-fallback-strategy",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you design a reliable fallback strategy when AI suggestions are wrong in fintech?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -398,6 +420,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-data-ownership-matrix",
+    "track": "TPM",
+    "category": "Governance",
+    "level": "Foundational",
+    "question": "How do you define data ownership for fintech and AI product teams?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-data-product-reporting-requirements",
     "track": "TPM",
     "category": "Data & Reporting",
@@ -486,11 +519,33 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-fintech-kpi-definition",
+    "track": "TPM",
+    "category": "Metrics & Outcomes",
+    "level": "Foundational",
+    "question": "How do you design KPIs for a fintech product before shipping a new feature?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-fintech-metrics-risk-guardrails",
     "track": "TPM",
     "category": "Product Strategy",
     "level": "Intermediate",
     "question": "How would you define product metrics with financial risk guardrails?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-fintech-status-notifications",
+    "track": "TPM",
+    "category": "Product Operations",
+    "level": "Foundational",
+    "question": "How do you design status notifications for fintech users when processing is delayed?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -574,6 +629,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-kernel-of-incident-communication",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "What should incident communication look like in the first 30 minutes of a fintech incident?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-kyb-beneficial-ownership-onboarding",
     "track": "TPM",
     "category": "Security & Compliance",
@@ -651,6 +717,28 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-model-incident-review-loop",
+    "track": "TPM",
+    "category": "AI Product Readiness",
+    "level": "Foundational",
+    "question": "How do you create an incident review loop for AI-assisted fintech decisions?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-money-movement-impact-priority",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "How do you define money-movement priority when multiple fintech incidents compete for attention?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-multi-currency-wallet-pricing",
     "track": "TPM",
     "category": "Payments & Remittance",
@@ -667,6 +755,17 @@ export const questionSummaries: Question[] = [
     "category": "Payments & Remittance",
     "level": "Intermediate",
     "question": "How would you design negative balance recovery?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-observability-for-fintech-txns",
+    "track": "TPM",
+    "category": "Monitoring & Ops",
+    "level": "Foundational",
+    "question": "What observability should you insist on before improving a fintech transaction flow?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -860,11 +959,33 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-release-comms-plan",
+    "track": "TPM",
+    "category": "Product Operations",
+    "level": "Foundational",
+    "question": "What should a fintech release communication plan include for high-risk financial changes?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-release-readiness",
     "track": "TPM",
     "category": "Launch",
     "level": "Intermediate",
     "question": "How would you decide whether a feature is ready to launch?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-release-readiness-checklist",
+    "track": "TPM",
+    "category": "Release & Rollout",
+    "level": "Foundational",
+    "question": "What should be on a technical product release readiness checklist for fintech?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -992,6 +1113,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-support-incident-classification",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "How would you classify and prioritize support incidents in a fintech team?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-suspicious-recipient-network-analysis",
     "track": "TPM",
     "category": "Fraud & Risk",
@@ -1030,6 +1162,17 @@ export const questionSummaries: Question[] = [
     "category": "Technical Strategy",
     "level": "Intermediate",
     "question": "How would you explain a technical tradeoff to non-technical stakeholders?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-ticket-severity-sla",
+    "track": "TPM",
+    "category": "Agile Delivery",
+    "level": "Foundational",
+    "question": "How do you define and apply severity and SLA for support tickets?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -1096,6 +1239,17 @@ export const questionSummaries: Question[] = [
     "category": "API & Partner Integration",
     "level": "Intermediate",
     "question": "How would you evaluate a third-party vendor for a technical product?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-webhook-failure-runbook",
+    "track": "TPM",
+    "category": "API & Partner Integration",
+    "level": "Foundational",
+    "question": "How would you build a webhook failure runbook for a fintech integration?",
     "answer": "",
     "reasoning": "",
     "tests": "",
