@@ -79,11 +79,33 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-bug-severity-classification",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Foundational",
+    "question": "How do you classify bug severity and determine when a bug qualifies as a \"Blocker\"?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-change-freeze-criteria",
     "track": "TPM",
     "category": "Product Strategy",
     "level": "Foundational",
     "question": "When should a fintech team trigger a change freeze near critical billing or settlement periods?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-customer-de-escalation",
+    "track": "TPM",
+    "category": "Customer Communication",
+    "level": "Foundational",
+    "question": "How do you handle a high-stress, frustrated customer conversation while maintaining professionalism and empathy?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -486,6 +508,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-support-specialist-role",
+    "track": "TPM",
+    "category": "Support Operations",
+    "level": "Foundational",
+    "question": "What is the role of a SaaS support specialist, and how do they function as a bridge between users and developers?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-support-ticket-correlations",
     "track": "TPM",
     "category": "Support Operations",
@@ -513,6 +546,17 @@ export const questionSummaries: Question[] = [
     "category": "Vendor Governance",
     "level": "Foundational",
     "question": "How do you onboard a fintech partner API risk in a way a founder and operations team can trust?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-ticket-abandonment",
+    "track": "TPM",
+    "category": "Support Operations",
+    "level": "Foundational",
+    "question": "How do you handle an inactive support ticket where the user has gone silent, and when should you attempt internal reproduction before closing?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -772,6 +816,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-backlog-hygiene",
+    "track": "TPM",
+    "category": "Incident Management",
+    "level": "Intermediate",
+    "question": "How do you handle duplicate user reports and keep your backlog clean by linking them to an active Jira ticket?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-build-versus-buy",
     "track": "TPM",
     "category": "Technical Strategy",
@@ -832,6 +887,17 @@ export const questionSummaries: Question[] = [
     "category": "Compliance & Risk",
     "level": "Intermediate",
     "question": "How would you design a compliant onboarding flow without hurting conversion too much?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-cross-browser-compatibility",
+    "track": "TPM",
+    "category": "Technical Troubleshooting",
+    "level": "Intermediate",
+    "question": "How would you isolate and resolve a bug that reproduces in Safari and Firefox but works correctly in Chrome?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -981,6 +1047,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-knowledge-management",
+    "track": "TPM",
+    "category": "Support Operations",
+    "level": "Intermediate",
+    "question": "How do you decide when to write a Knowledge Base article versus continuing to answer ad-hoc questions?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-ledger-balances-holds",
     "track": "TPM",
     "category": "Fintech Infrastructure",
@@ -997,6 +1074,17 @@ export const questionSummaries: Question[] = [
     "category": "AI Product",
     "level": "Intermediate",
     "question": "How would you manage cost and latency tradeoffs for an LLM-powered feature?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-managing-unknown-issues",
+    "track": "TPM",
+    "category": "Technical Troubleshooting",
+    "level": "Intermediate",
+    "question": "How do you handle a user inquiry when you do not know the answer and cannot immediately reproduce the issue?",
     "answer": "",
     "reasoning": "",
     "tests": "",
@@ -1311,6 +1399,17 @@ export const questionSummaries: Question[] = [
     "followUps": []
   },
   {
+    "id": "tpm-ux-flaw-vs-bug",
+    "track": "TPM",
+    "category": "Product Strategy",
+    "level": "Intermediate",
+    "question": "How do you distinguish a UX flaw from a technical bug, and how does the classification affect the resolution path?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
     "id": "tpm-vendor-evaluation",
     "track": "TPM",
     "category": "API & Partner Integration",
@@ -1514,6 +1613,17 @@ export const questionSummaries: Question[] = [
     "category": "Vendor & Partner Management",
     "level": "Advanced",
     "question": "How would you build a partner risk scorecard for a fintech vendor?",
+    "answer": "",
+    "reasoning": "",
+    "tests": "",
+    "followUps": []
+  },
+  {
+    "id": "tpm-proactive-vs-reactive-support",
+    "track": "TPM",
+    "category": "Support Operations",
+    "level": "Advanced",
+    "question": "How do you design a proactive support model that identifies user issues before users report them?",
     "answer": "",
     "reasoning": "",
     "tests": "",
