@@ -598,15 +598,16 @@ function getAnswerGuide(question: Question, depthMap: AnswerDepthMap | null = nu
 }
 
 function InlineText({ text }: { text: string }) {
-  return String(text)
-    .split(/(`[^`]+`)/g)
-    .map((part, index) =>
-      part.startsWith("`") && part.endsWith("`") ? (
-        <code key={`${part}-${index}`}>{part.slice(1, -1)}</code>
-      ) : (
-        part
-      )
-    );
+  const parts = String(text).split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return <code key={`${part}-${index}`}>{part.slice(1, -1)}</code>;
+    }
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={`${part}-${index}`}>{part.slice(2, -2)}</strong>;
+    }
+    return part;
+  });
 }
 
 function TextBlock({ text }: { text: string }) {
