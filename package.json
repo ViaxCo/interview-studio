@@ -10,9 +10,9 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "@auth/core": "^0.37.0",
+    "@auth/core": "^0.41.3",
     "@base-ui/react": "^1.4.1",
-    "@convex-dev/auth": "^0.0.92",
+    "@convex-dev/auth": "^0.0.94",
     "@fontsource-variable/figtree": "^5.2.10",
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
     "@hugeicons/core-free-icons": "^4.1.4",
